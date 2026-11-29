@@ -191,6 +191,29 @@
                     </div>
                 </div>
 
+                <!-- CONTROLS & FILTER BAR -->
+                <div class="coordinator-controls">
+                    <div class="filter-tabs" role="tablist" aria-label="Filter assigned events by timing">
+                        <button type="button" class="tab-btn active" id="tab-all" data-filter="all" role="tab"
+                            aria-selected="true">
+                            <span data-i18n="filterAll">All</span>
+                            <span class="tab-count" id="count-all">0</span>
+                        </button>
+
+                        <button type="button" class="tab-btn" id="tab-upcoming" data-filter="upcoming" role="tab"
+                            aria-selected="false">
+                            <span data-i18n="filterUpcoming">Upcoming</span>
+                            <span class="tab-count" id="count-upcoming">0</span>
+                        </button>
+
+                        <button type="button" class="tab-btn" id="tab-past" data-filter="past" role="tab"
+                            aria-selected="false">
+                            <span data-i18n="filterPast">Past</span>
+                            <span class="tab-count" id="count-past">0</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- EVENTS GRID SECTION -->
                 <section class="events-section" aria-label="Assigned events list">
                     <div id="assigned-events-grid" class="coordinator-events-grid" aria-live="polite">

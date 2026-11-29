@@ -15,6 +15,7 @@
     let isOrganizer = false;
     let assignedEvents = [];
     let hasOrphanAssignment = false;
+    let activeFilter = "all";
 
     const translations = {
         en: {
@@ -25,8 +26,13 @@
                 "View your upcoming work schedule and access check-in rosters for your assigned events.",
             statTotalAssigned: "Total Assigned Events",
             statUpcomingAssigned: "Upcoming Events",
+            filterAll: "All",
+            filterUpcoming: "Upcoming",
+            filterPast: "Past",
             loadingEvents: "Loading assigned events...",
-            noAssignedEvents: "You are not assigned to any upcoming events.",
+            noAssignedEvents: "You are not assigned to any events.",
+            noUpcomingEvents: "No upcoming events assigned.",
+            noPastEvents: "No past events found.",
             accessRestricted: "Access restricted to authorized event organizers.",
             orphanEventNotFound: "Assigned event record not found.",
             unableToConnect: "Unable to connect to Supabase.",
@@ -46,8 +52,13 @@
                 "اطلع على جدول عملك القادم وقم بالوصول إلى قوائم تسجيل الحضور للفعاليات المعينة لك.",
             statTotalAssigned: "إجمالي الفعاليات المعينة",
             statUpcomingAssigned: "الفعاليات القادمة",
+            filterAll: "الكل",
+            filterUpcoming: "القادمة",
+            filterPast: "السابقة",
             loadingEvents: "جارٍ تحميل الفعاليات المعينة...",
-            noAssignedEvents: "You are not assigned to any upcoming events.",
+            noAssignedEvents: "لم يتم تعيينك لأي فعاليات.",
+            noUpcomingEvents: "لا توجد فعاليات قادمة معينة.",
+            noPastEvents: "لا توجد فعاليات سابقة.",
             accessRestricted: "Access restricted to authorized event organizers.",
             orphanEventNotFound: "Assigned event record not found.",
             unableToConnect: "تعذر الاتصال بقاعدة البيانات.",
@@ -152,12 +163,49 @@
         return `${start || "—"} – ${end || "—"}`;
     }
 
+    function getFilteredAndSortedEvents() {
+        if (activeFilter === "upcoming") {
+            return assignedEvents
+                .filter(isUpcomingEvent)
+                .sort((a, b) => {
+                    const dateCmp = String(a.event_date || "").localeCompare(String(b.event_date || ""));
+                    if (dateCmp !== 0) return dateCmp;
+                    const startCmp = String(a.start_time || "").localeCompare(String(b.start_time || ""));
+                    if (startCmp !== 0) return startCmp;
+                    return String(a.end_time || "").localeCompare(String(b.end_time || ""));
+                });
+        }
+
+        if (activeFilter === "past") {
+            return assignedEvents
+                .filter(event => !isUpcomingEvent(event))
+                .sort((a, b) => {
+                    const dateCmp = String(b.event_date || "").localeCompare(String(a.event_date || ""));
+                    if (dateCmp !== 0) return dateCmp;
+                    const endCmp = String(b.end_time || "").localeCompare(String(a.end_time || ""));
+                    if (endCmp !== 0) return endCmp;
+                    return String(b.start_time || "").localeCompare(String(a.start_time || ""));
+                });
+        }
+
+        return sortChronologicalSoonestFirst(assignedEvents);
+    }
+
     function updateStats() {
         const totalEl = $("stat-total-assigned");
         const upcomingEl = $("stat-upcoming-assigned");
         const upcomingCount = assignedEvents.filter(isUpcomingEvent).length;
+        const pastCount = assignedEvents.length - upcomingCount;
+
         if (totalEl) totalEl.textContent = String(assignedEvents.length);
         if (upcomingEl) upcomingEl.textContent = String(upcomingCount);
+
+        const countAllEl = $("count-all");
+        const countUpcomingEl = $("count-upcoming");
+        const countPastEl = $("count-past");
+        if (countAllEl) countAllEl.textContent = String(assignedEvents.length);
+        if (countUpcomingEl) countUpcomingEl.textContent = String(upcomingCount);
+        if (countPastEl) countPastEl.textContent = String(pastCount);
     }
 
     function renderAssignedEvents() {
@@ -167,12 +215,17 @@
         setOrphanNotice(hasOrphanAssignment);
         updateStats();
 
-        if (!assignedEvents.length) {
-            grid.innerHTML = `<div class="empty-state">${escapeHTML(t("noAssignedEvents"))}</div>`;
+        const visibleEvents = getFilteredAndSortedEvents();
+
+        if (!visibleEvents.length) {
+            let emptyKey = "noAssignedEvents";
+            if (activeFilter === "upcoming") emptyKey = "noUpcomingEvents";
+            else if (activeFilter === "past") emptyKey = "noPastEvents";
+            grid.innerHTML = `<div class="empty-state">${escapeHTML(t(emptyKey))}</div>`;
             return;
         }
 
-        grid.innerHTML = assignedEvents.map(event => {
+        grid.innerHTML = visibleEvents.map(event => {
             const upcoming = isUpcomingEvent(event);
             const venueName = event.venues?.venue_name || t("venueUnavailable");
             const venueLocation = event.venues?.location || t("locationUnavailable");
@@ -279,9 +332,27 @@
         }
     }
 
+    function setupFilterControls() {
+        document.querySelectorAll(".filter-tabs .tab-btn").forEach(tab => {
+            tab.addEventListener("click", () => {
+                const filter = tab.dataset.filter || "all";
+                document.querySelectorAll(".filter-tabs .tab-btn").forEach(btn => {
+                    btn.classList.remove("active");
+                    btn.setAttribute("aria-selected", "false");
+                });
+                tab.classList.add("active");
+                tab.setAttribute("aria-selected", "true");
+                activeFilter = filter;
+                renderAssignedEvents();
+            });
+        });
+    }
+
     async function initialize() {
         const yearEl = $("current-year");
         if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+        setupFilterControls();
 
         const observer = new MutationObserver(() => {
             applyTranslations();
