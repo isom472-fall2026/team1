@@ -42,6 +42,7 @@
             venueUnavailable: "Venue unavailable",
             locationUnavailable: "Location unavailable",
             checkInRoster: "Check-in Roster",
+            checkInHistory: "Check-in History",
             event: "Event"
         },
         ar: {
@@ -68,6 +69,7 @@
             venueUnavailable: "القاعة غير متوفرة",
             locationUnavailable: "الموقع غير متوفر",
             checkInRoster: "قائمة الحضور",
+            checkInHistory: "سجل الحضور",
             event: "فعالية"
         }
     };
@@ -261,7 +263,7 @@
                         <div class="card-buttons">
                             <a href="organizer-attendance.html?event_id=${encodeURIComponent(event.event_id)}"
                                class="btn btn-gold">
-                                ${escapeHTML(t("checkInRoster"))}
+                                ${escapeHTML(upcoming ? t("checkInRoster") : t("checkInHistory"))}
                             </a>
                         </div>
                     </div>
