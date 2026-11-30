@@ -354,17 +354,12 @@
             ].filter(Boolean).join(" ");
 
             if (isPastEventMode) {
-                const checkInDisplay = formatCheckInTime(record.attendanceLog?.check_in_time);
-                const rawAttStatus = String(record.attendanceLog?.attendance_status || "").trim();
-                const attLower = rawAttStatus.toLowerCase();
-                let attBadgeHTML = `<span class="attendee-uid">${escapeHTML(t("statusNotRecorded"))}</span>`;
-                if (attLower === "present") {
-                    attBadgeHTML = `<span class="booking-status-badge status-confirmed">${escapeHTML(t("statusPresent"))}</span>`;
-                } else if (attLower === "absent") {
-                    attBadgeHTML = `<span class="booking-status-badge status-invalid">${escapeHTML(t("statusAbsent"))}</span>`;
-                } else if (rawAttStatus) {
-                    attBadgeHTML = `<span class="booking-status-badge">${escapeHTML(rawAttStatus)}</span>`;
-                }
+                const rawCheckInTime = record.attendanceLog?.check_in_time;
+                const checkInDisplay = formatCheckInTime(rawCheckInTime);
+                const hasCheckInTime = Boolean(rawCheckInTime && checkInDisplay !== "—");
+                const attBadgeHTML = hasCheckInTime
+                    ? `<span class="booking-status-badge status-confirmed">${escapeHTML(t("statusPresent"))}</span>`
+                    : `<span class="booking-status-badge status-invalid">${escapeHTML(t("statusAbsent"))}</span>`;
 
                 return `
                     <tr class="${rowClasses}"
