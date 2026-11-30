@@ -14,6 +14,7 @@
     let currentUser = null;
     let currentEventId = null;
     let currentEvent = null;
+    let isPastEventMode = false;
     let rosterRecords = [];
     let activeFilter = "all";
     let selectedWaitlistBookingId = null;
@@ -26,6 +27,9 @@
             rosterEyebrow: "DOOR CHECK-IN ROSTER",
             rosterHeading: "Event Check-in Roster",
             rosterSubtitle: "Look up registered attendees and mark them present at the door.",
+            historyEyebrow: "EVENT CHECK-IN HISTORY",
+            historyHeading: "Check-in History",
+            historySubtitle: "Review recorded attendance activity and timestamps for this past event.",
             statCheckedIn: "Checked In (Live Turnout)",
             statConfirmedTotal: "Confirmed Attendees",
             statWaitlistedTotal: "Waitlisted",
@@ -36,9 +40,12 @@
             loadingRoster: "Loading attendee roster...",
             noAttendees: "No matching attendees.",
             noMatchingAttendees: "No matching attendees.",
+            noAttendanceRecords: "No attendance records available for this event.",
             colName: "Full Name",
             colUniversityId: "University ID",
             colStatus: "Booking Status",
+            colCheckInTime: "Check-in Time",
+            colAttendanceStatus: "Attendance Status",
             colAction: "Check-in Action",
             markPresent: "Mark Present",
             markingPresent: "Checking in...",
@@ -46,6 +53,9 @@
             nameUnavailable: "Name unavailable.",
             statusConfirmed: "Confirmed",
             statusWaitlisted: "Waitlisted",
+            statusPresent: "Present",
+            statusAbsent: "Absent",
+            statusNotRecorded: "—",
             statusInvalid: "Invalid Status",
             unavailableAction: "Unavailable",
             viewQueuePosition: "Queue Position",
@@ -68,6 +78,9 @@
             rosterEyebrow: "قائمة تسجيل الحضور",
             rosterHeading: "قائمة حضور الفعالية",
             rosterSubtitle: "ابحث عن المسجلين وقم بتسجيل حضورهم عند البوابة.",
+            historyEyebrow: "سجل حضور الفعالية",
+            historyHeading: "سجل الحضور",
+            historySubtitle: "مراجعة نشاط الحضور المسجل وأوقات الدخول لهذه الفعالية السابقة.",
             statCheckedIn: "الحاضرون المسجلون (العدد الفعلي)",
             statConfirmedTotal: "الحجوزات المؤكدة",
             statWaitlistedTotal: "قائمة الانتظار",
@@ -78,9 +91,12 @@
             loadingRoster: "جارٍ تحميل قائمة الحضور...",
             noAttendees: "No matching attendees.",
             noMatchingAttendees: "No matching attendees.",
+            noAttendanceRecords: "No attendance records available for this event.",
             colName: "الاسم الكامل",
             colUniversityId: "الرقم الجامعي",
             colStatus: "حالة الحجز",
+            colCheckInTime: "وقت تسجيل الحضور",
+            colAttendanceStatus: "حالة الحضور",
             colAction: "تسجيل الحضور",
             markPresent: "تسجيل الحضور",
             markingPresent: "جارٍ التسجيل...",
@@ -88,6 +104,9 @@
             nameUnavailable: "Name unavailable.",
             statusConfirmed: "مؤكد",
             statusWaitlisted: "قائمة الانتظار",
+            statusPresent: "حاضر",
+            statusAbsent: "غائب",
+            statusNotRecorded: "—",
             statusInvalid: "حالة غير صالحة",
             unavailableAction: "غير متاح",
             viewQueuePosition: "ترتيب الانتظار",
@@ -170,6 +189,28 @@
         toastTimeout = setTimeout(() => {
             toast.hidden = true;
         }, 3500);
+    }
+
+    function isPastEvent(event) {
+        if (!event || !event.event_date) return false;
+        const endStr = String(event.end_time || "23:59:59").slice(0, 8);
+        const eventEnd = new Date(`${event.event_date}T${endStr}`);
+        if (Number.isNaN(eventEnd.getTime())) return false;
+        return eventEnd < new Date();
+    }
+
+    function formatCheckInTime(timestamp) {
+        if (!timestamp) return "—";
+        const date = new Date(timestamp);
+        if (Number.isNaN(date.getTime())) return "—";
+        const locale = getLanguage() === "ar" ? "ar-KW" : undefined;
+        return date.toLocaleString(locale, {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
     }
 
     function normalizeBookingStatus(status) {
@@ -266,6 +307,15 @@
         const container = $("roster-container");
         if (!container) return;
 
+        if (isPastEventMode) {
+            const hasAnyLogs = rosterRecords.some(r => Boolean(r.attendanceLog));
+            if (!hasAnyLogs) {
+                if ($("waitlist-position-panel")) $("waitlist-position-panel").hidden = true;
+                container.innerHTML = `<div class="empty-state">${escapeHTML(t("noAttendanceRecords"))}</div>`;
+                return;
+            }
+        }
+
         const filteredRecords = rosterRecords.filter(record => {
             const norm = normalizeBookingStatus(record.status);
             if (activeFilter === "confirmed") return norm === "confirmed";
@@ -295,6 +345,53 @@
             const statusClass = isWaitlisted
                 ? "status-waitlisted"
                 : (isConfirmed ? "status-confirmed" : "status-invalid");
+
+            const isSelectedWaitlist = isWaitlisted &&
+                Number(selectedWaitlistBookingId) === Number(record.booking_id);
+            const rowClasses = [
+                isWaitlisted ? "roster-row-waitlisted" : "",
+                isSelectedWaitlist ? "roster-row-selected" : ""
+            ].filter(Boolean).join(" ");
+
+            if (isPastEventMode) {
+                const checkInDisplay = formatCheckInTime(record.attendanceLog?.check_in_time);
+                const rawAttStatus = String(record.attendanceLog?.attendance_status || "").trim();
+                const attLower = rawAttStatus.toLowerCase();
+                let attBadgeHTML = `<span class="attendee-uid">${escapeHTML(t("statusNotRecorded"))}</span>`;
+                if (attLower === "present") {
+                    attBadgeHTML = `<span class="booking-status-badge status-confirmed">${escapeHTML(t("statusPresent"))}</span>`;
+                } else if (attLower === "absent") {
+                    attBadgeHTML = `<span class="booking-status-badge status-invalid">${escapeHTML(t("statusAbsent"))}</span>`;
+                } else if (rawAttStatus) {
+                    attBadgeHTML = `<span class="booking-status-badge">${escapeHTML(rawAttStatus)}</span>`;
+                }
+
+                return `
+                    <tr class="${rowClasses}"
+                        data-booking-id="${escapeHTML(record.booking_id)}"
+                        data-status="${escapeHTML(normStatus)}">
+                        <td data-label="${escapeHTML(t("colName"))}">
+                            <span class="attendee-name ${record.isNameMissing ? "name-missing" : ""}">
+                                ${escapeHTML(record.displayName)}
+                            </span>
+                        </td>
+                        <td data-label="${escapeHTML(t("colUniversityId"))}">
+                            <span class="attendee-uid">${escapeHTML(record.universityId || "—")}</span>
+                        </td>
+                        <td data-label="${escapeHTML(t("colStatus"))}">
+                            <span class="booking-status-badge ${statusClass}">
+                                ${escapeHTML(statusLabel)}
+                            </span>
+                        </td>
+                        <td data-label="${escapeHTML(t("colCheckInTime"))}">
+                            <span class="attendee-uid">${escapeHTML(checkInDisplay)}</span>
+                        </td>
+                        <td data-label="${escapeHTML(t("colAttendanceStatus"))}">
+                            ${attBadgeHTML}
+                        </td>
+                    </tr>
+                `;
+            }
 
             let actionHTML = "";
             if (hasLog && isConfirmed) {
@@ -333,13 +430,6 @@
                 `;
             }
 
-            const isSelectedWaitlist = isWaitlisted &&
-                Number(selectedWaitlistBookingId) === Number(record.booking_id);
-            const rowClasses = [
-                isWaitlisted ? "roster-row-waitlisted" : "",
-                isSelectedWaitlist ? "roster-row-selected" : ""
-            ].filter(Boolean).join(" ");
-
             return `
                 <tr class="${rowClasses}"
                     data-booking-id="${escapeHTML(record.booking_id)}"
@@ -365,16 +455,30 @@
             `;
         }).join("");
 
+        const headersHTML = isPastEventMode
+            ? `
+                <tr>
+                    <th>${escapeHTML(t("colName"))}</th>
+                    <th>${escapeHTML(t("colUniversityId"))}</th>
+                    <th>${escapeHTML(t("colStatus"))}</th>
+                    <th>${escapeHTML(t("colCheckInTime"))}</th>
+                    <th>${escapeHTML(t("colAttendanceStatus"))}</th>
+                </tr>
+            `
+            : `
+                <tr>
+                    <th>${escapeHTML(t("colName"))}</th>
+                    <th>${escapeHTML(t("colUniversityId"))}</th>
+                    <th>${escapeHTML(t("colStatus"))}</th>
+                    <th>${escapeHTML(t("colAction"))}</th>
+                </tr>
+            `;
+
         container.innerHTML = `
             <div class="roster-table-wrap">
                 <table class="roster-table">
                     <thead>
-                        <tr>
-                            <th>${escapeHTML(t("colName"))}</th>
-                            <th>${escapeHTML(t("colUniversityId"))}</th>
-                            <th>${escapeHTML(t("colStatus"))}</th>
-                            <th>${escapeHTML(t("colAction"))}</th>
-                        </tr>
+                        ${headersHTML}
                     </thead>
                     <tbody>
                         ${rowsHTML}
@@ -552,9 +656,18 @@
             }
 
             currentEvent = eventRes.data;
+            isPastEventMode = isPastEvent(currentEvent);
+
+            const headingKey = isPastEventMode ? "historyHeading" : "rosterHeading";
+            const eyebrowKey = isPastEventMode ? "historyEyebrow" : "rosterEyebrow";
+            document.title = `${t(headingKey)} | AUK Events`;
+
+            const eyebrowEl = document.querySelector('[data-i18n="rosterEyebrow"]');
+            if (eyebrowEl) eyebrowEl.textContent = t(eyebrowKey);
+
             const titleEl = $("page-title");
             if (titleEl && currentEvent.title) {
-                titleEl.textContent = `${currentEvent.title} — ${t("rosterHeading")}`;
+                titleEl.textContent = `${currentEvent.title} — ${t(headingKey)}`;
             }
 
             const subtitleEl = $("event-meta-subtitle");
@@ -610,6 +723,18 @@
             waitlistedSorted.forEach((rec, idx) => {
                 rec.waitlistPosition = idx + 1;
             });
+
+            if (isPastEventMode) {
+                rosterRecords.sort((a, b) => {
+                    const tA = a.attendanceLog?.check_in_time ? new Date(a.attendanceLog.check_in_time).getTime() : Infinity;
+                    const tB = b.attendanceLog?.check_in_time ? new Date(b.attendanceLog.check_in_time).getTime() : Infinity;
+                    if (tA !== tB) return tA - tB;
+                    const bA = a.bookingDate ? new Date(a.bookingDate).getTime() : 0;
+                    const bB = b.bookingDate ? new Date(b.bookingDate).getTime() : 0;
+                    if (bA !== bB) return bA - bB;
+                    return Number(a.booking_id) - Number(b.booking_id);
+                });
+            }
 
             renderRoster();
         } catch (err) {
@@ -682,6 +807,16 @@
             const key = el.dataset.i18n;
             if (dict[key]) el.textContent = dict[key];
         });
+        if (currentEvent) {
+            const headingKey = isPastEventMode ? "historyHeading" : "rosterHeading";
+            const eyebrowKey = isPastEventMode ? "historyEyebrow" : "rosterEyebrow";
+            const eyebrowEl = document.querySelector('[data-i18n="rosterEyebrow"]');
+            if (eyebrowEl) eyebrowEl.textContent = t(eyebrowKey);
+            const titleEl = $("page-title");
+            if (titleEl && currentEvent.title) {
+                titleEl.textContent = `${currentEvent.title} — ${t(headingKey)}`;
+            }
+        }
         if (rosterRecords.length || currentEvent) {
             renderRoster();
         }
