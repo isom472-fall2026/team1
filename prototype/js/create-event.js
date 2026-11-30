@@ -50,7 +50,7 @@ const translations = {
         capacityPositive: "Capacity must be a whole number greater than zero.",
         endTimeAfterStart: "End time must be after start time.",
         capacityExceedsVenue: "Capacity cannot exceed the selected venue's capacity.",
-        venueOverlap: "This venue already has an overlapping event at that time.",
+        venueOverlap: "Venue is already in use during this time",
         onlyCoordinatorsCheckAccount: "Only coordinators can create events. Please check your coordinator account.",
         eventCreatedSuccess: "Event created successfully. Attendees can now view it.",
         eventCreateError: "Event could not be created. Check the details and try again.",
