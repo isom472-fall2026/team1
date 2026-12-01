@@ -18,6 +18,7 @@
     let rosterRecords = [];
     let activeFilter = "all";
     let selectedWaitlistBookingId = null;
+    let editingBookingId = null;
     let toastTimeout = null;
 
     const translations = {
@@ -70,7 +71,13 @@
             errInvalidBooking: "Invalid booking reference.",
             errInvalidEvent: "Invalid event selected.",
             unableToConnect: "Unable to connect to Supabase.",
-            checkInSuccess: "Attendee marked as Present."
+            checkInSuccess: "Attendee marked as Present.",
+            edit: "Edit",
+            save: "Save",
+            saving: "Saving...",
+            cancel: "Cancel",
+            updateSuccess: "Attendance updated successfully.",
+            updateFailed: "Updating attendance failed"
         },
         ar: {
             organizer: "منظم",
@@ -121,7 +128,13 @@
             errInvalidBooking: "Invalid booking reference.",
             errInvalidEvent: "Invalid event selected.",
             unableToConnect: "تعذر الاتصال بقاعدة البيانات.",
-            checkInSuccess: "تم تسجيل حضور المشارك بنجاح."
+            checkInSuccess: "تم تسجيل حضور المشارك بنجاح.",
+            edit: "تعديل",
+            save: "حفظ",
+            saving: "جارٍ الحفظ...",
+            cancel: "إلغاء",
+            updateSuccess: "تم تحديث سجل الحضور بنجاح.",
+            updateFailed: "فشل تحديث سجل الحضور."
         }
     };
 
@@ -211,6 +224,14 @@
             hour: "2-digit",
             minute: "2-digit"
         });
+    }
+
+    function toDatetimeLocalValue(timestamp) {
+        if (!timestamp) return "";
+        const date = new Date(timestamp);
+        if (Number.isNaN(date.getTime())) return "";
+        const pad = n => String(n).padStart(2, "0");
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
     }
 
     function normalizeBookingStatus(status) {
@@ -360,6 +381,38 @@
                 const attBadgeHTML = hasCheckInTime
                     ? `<span class="booking-status-badge status-confirmed">${escapeHTML(t("statusPresent"))}</span>`
                     : `<span class="booking-status-badge status-invalid">${escapeHTML(t("statusAbsent"))}</span>`;
+                const isEditing = isConfirmed && Number(editingBookingId) === Number(record.booking_id);
+                const checkInCellHTML = isEditing
+                    ? `
+                        <div class="checkin-edit-wrap">
+                            <input type="datetime-local" class="checkin-edit-input"
+                                id="edit-checkin-input-${escapeHTML(record.booking_id)}"
+                                value="${escapeHTML(toDatetimeLocalValue(rawCheckInTime))}"
+                                aria-label="${escapeHTML(t("colCheckInTime"))}">
+                            <button type="button" class="btn-save-checkin"
+                                id="save-checkin-${escapeHTML(record.booking_id)}"
+                                data-booking-id="${escapeHTML(record.booking_id)}">
+                                ${escapeHTML(t("save"))}
+                            </button>
+                            <button type="button" class="btn-cancel-checkin"
+                                id="cancel-checkin-${escapeHTML(record.booking_id)}"
+                                data-booking-id="${escapeHTML(record.booking_id)}">
+                                ${escapeHTML(t("cancel"))}
+                            </button>
+                        </div>
+                    `
+                    : `
+                        <div class="checkin-time-cell">
+                            <span class="attendee-uid">${escapeHTML(checkInDisplay)}</span>
+                            ${isConfirmed ? `
+                                <button type="button" class="btn-edit-checkin"
+                                    id="edit-checkin-${escapeHTML(record.booking_id)}"
+                                    data-booking-id="${escapeHTML(record.booking_id)}">
+                                    ${escapeHTML(t("edit"))}
+                                </button>
+                            ` : ""}
+                        </div>
+                    `;
 
                 return `
                     <tr class="${rowClasses}"
@@ -379,7 +432,7 @@
                             </span>
                         </td>
                         <td data-label="${escapeHTML(t("colCheckInTime"))}">
-                            <span class="attendee-uid">${escapeHTML(checkInDisplay)}</span>
+                            ${checkInCellHTML}
                         </td>
                         <td data-label="${escapeHTML(t("colAttendanceStatus"))}">
                             ${attBadgeHTML}
@@ -740,6 +793,112 @@
         }
     }
 
+    function handleStartEdit(bookingId) {
+        setFeedback("", "");
+        editingBookingId = Number(bookingId);
+        renderRoster();
+        const input = $(`edit-checkin-input-${editingBookingId}`);
+        if (input) input.focus();
+    }
+
+    function handleCancelEdit() {
+        editingBookingId = null;
+        setFeedback("", "");
+        renderRoster();
+    }
+
+    async function handleSaveCheckInTime(bookingId) {
+        setFeedback("", "");
+
+        const parsedBookingId = Number(bookingId);
+        const record = rosterRecords.find(r => Number(r.booking_id) === parsedBookingId);
+        if (!record) {
+            setFeedback(t("updateFailed"), "error");
+            showToast(t("updateFailed"), "error");
+            return;
+        }
+
+        const input = $(`edit-checkin-input-${parsedBookingId}`);
+        const rawValue = input ? String(input.value || "").trim() : "";
+        if (!rawValue) {
+            setFeedback(t("updateFailed"), "error");
+            showToast(t("updateFailed"), "error");
+            return;
+        }
+
+        const parsedDate = new Date(rawValue);
+        if (Number.isNaN(parsedDate.getTime())) {
+            setFeedback(t("updateFailed"), "error");
+            showToast(t("updateFailed"), "error");
+            return;
+        }
+
+        const isoCheckInTime = parsedDate.toISOString();
+        const saveBtn = $(`save-checkin-${parsedBookingId}`);
+        const cancelBtn = $(`cancel-checkin-${parsedBookingId}`);
+        if (saveBtn) {
+            saveBtn.disabled = true;
+            saveBtn.textContent = t("saving");
+        }
+        if (cancelBtn) cancelBtn.disabled = true;
+
+        const previousLog = record.attendanceLog ? { ...record.attendanceLog } : null;
+
+        try {
+            let data = null;
+            let error = null;
+
+            if (record.attendanceLog && record.attendanceLog.log_id) {
+                const res = await client
+                    .from("attendance_logs")
+                    .update({
+                        check_in_time: isoCheckInTime,
+                        attendance_status: "Present"
+                    })
+                    .eq("log_id", record.attendanceLog.log_id)
+                    .select("log_id, booking_id, organizer_id, attendance_status, check_in_time")
+                    .single();
+                data = res.data;
+                error = res.error;
+            } else {
+                const res = await client
+                    .from("attendance_logs")
+                    .insert([
+                        {
+                            booking_id: parsedBookingId,
+                            organizer_id: currentUser.id,
+                            attendance_status: "Present",
+                            check_in_time: isoCheckInTime
+                        }
+                    ])
+                    .select("log_id, booking_id, organizer_id, attendance_status, check_in_time")
+                    .single();
+                data = res.data;
+                error = res.error;
+            }
+
+            if (error || !data) {
+                throw error || new Error("Update returned no data");
+            }
+
+            record.attendanceLog = data;
+            editingBookingId = null;
+            setFeedback(t("updateSuccess"), "success");
+            showToast(t("updateSuccess"), "success");
+            renderRoster();
+        } catch (err) {
+            console.error("Attendance update error:", err);
+            record.attendanceLog = previousLog;
+            setFeedback(t("updateFailed"), "error");
+            showToast(t("updateFailed"), "error");
+            if (saveBtn) {
+                saveBtn.disabled = false;
+                saveBtn.textContent = t("save");
+            }
+            if (cancelBtn) cancelBtn.disabled = false;
+        }
+    }
+
     function selectWaitlistedAttendee(bookingId) {
         selectedWaitlistBookingId = Number(bookingId);
         renderRoster();
@@ -767,6 +926,24 @@
         const container = $("roster-container");
         if (container) {
             container.addEventListener("click", e => {
+                const editBtn = e.target.closest(".btn-edit-checkin");
+                if (editBtn) {
+                    handleStartEdit(editBtn.dataset.bookingId);
+                    return;
+                }
+
+                const saveBtn = e.target.closest(".btn-save-checkin");
+                if (saveBtn) {
+                    handleSaveCheckInTime(saveBtn.dataset.bookingId);
+                    return;
+                }
+
+                const cancelBtn = e.target.closest(".btn-cancel-checkin");
+                if (cancelBtn) {
+                    handleCancelEdit();
+                    return;
+                }
+
                 const markBtn = e.target.closest(".btn-mark-present");
                 if (markBtn) {
                     handleMarkPresent(markBtn.dataset.bookingId);
