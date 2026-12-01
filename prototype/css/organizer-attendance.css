@@ -386,6 +386,98 @@ html[data-theme="dark"] .waitlist-error-note {
     color: #fca5a5;
 }
 
+/* Check-in history inline edit controls */
+.checkin-time-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-edit-checkin {
+    padding: 5px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-edit-checkin:hover:not(:disabled) {
+    background: rgba(127, 16, 35, 0.08);
+    border-color: var(--navy);
+    color: var(--navy);
+}
+
+html[data-theme="dark"] .btn-edit-checkin:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #fcd34d;
+    color: #fcd34d;
+}
+
+.checkin-edit-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.checkin-edit-input {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.84rem;
+}
+
+.btn-save-checkin {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-save-checkin:hover:not(:disabled) {
+    background: #640d1b;
+}
+
+.btn-save-checkin:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-cancel-checkin {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-cancel-checkin:hover:not(:disabled) {
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--text);
+}
+
 @media (max-width: 768px) {
     .roster-table thead {
         display: none;
