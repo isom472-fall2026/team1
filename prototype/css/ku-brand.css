@@ -91,16 +91,16 @@ html[data-theme="light"] {
 html[data-theme="dark"] {
     color-scheme: dark;
 
-    --ku-bg: #061322;
-    --ku-surface: #0C213A;
-    --ku-surface-alt: #102A4A;
-    --ku-text: #F0F6FC;
-    --ku-text-body: #E2ECF7;
-    --ku-muted: #98B2CE;
-    --ku-border: #1E3E66;
-    --ku-soft: #133154;
-    --ku-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
-    --ku-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.5);
+    --ku-bg: #06111F;
+    --ku-surface: #0D1E36;
+    --ku-surface-alt: #132B4D;
+    --ku-text: #F4F8FD;
+    --ku-text-body: #E6F0FA;
+    --ku-muted: #C4D7EC;
+    --ku-border: #244772;
+    --ku-soft: #132B4D;
+    --ku-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+    --ku-shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.58);
 
     --bg: var(--ku-bg);
     --card: var(--ku-surface);
@@ -110,18 +110,18 @@ html[data-theme="dark"] {
     --soft: var(--ku-soft);
     --shadow: var(--ku-shadow);
 
-    --navbar-surface: #0C213A;
-    --navbar-text: #F0F6FC;
-    --navbar-muted: #98B2CE;
-    --navbar-border: #1E3E66;
-    --navbar-soft: #133154;
+    --navbar-surface: #0D1E36;
+    --navbar-text: #F4F8FD;
+    --navbar-muted: #C4D7EC;
+    --navbar-border: #244772;
+    --navbar-soft: #132B4D;
 
-    --events-surface: #0C213A;
-    --events-background: #061322;
-    --events-text: #F0F6FC;
-    --events-muted: #98B2CE;
-    --events-border: #1E3E66;
-    --events-soft: #133154;
+    --events-surface: #0D1E36;
+    --events-background: #06111F;
+    --events-text: #F4F8FD;
+    --events-muted: #C4D7EC;
+    --events-border: #244772;
+    --events-soft: #132B4D;
     --events-shadow: var(--ku-shadow);
 
     scrollbar-color: var(--ku-blue) var(--ku-bg);
@@ -893,6 +893,92 @@ html[data-theme="dark"] .auth-card {
 html[data-theme="dark"] .roster-table thead th {
     background: var(--ku-soft);
     color: #72CCFD;
+}
+
+/* Modern Account Avatar Badge */
+.user-avatar-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(13, 171, 226, 0.28) 0%, rgba(248, 216, 27, 0.24) 100%);
+    border: 1.5px solid rgba(248, 216, 27, 0.72);
+    color: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.user-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Dark Mode Contrast & Surface Polish */
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .field-hint,
+html[data-theme="dark"] .event-info-label,
+html[data-theme="dark"] .metric-label,
+html[data-theme="dark"] .card-meta-item,
+html[data-theme="dark"] .stat-label {
+    color: var(--ku-muted);
+}
+
+html[data-theme="dark"] label,
+html[data-theme="dark"] .event-info-value,
+html[data-theme="dark"] .metric-value,
+html[data-theme="dark"] .back-link,
+html[data-theme="dark"] .roster-table td,
+html[data-theme="dark"] .attendee-name {
+    color: var(--ku-text);
+}
+
+html[data-theme="dark"] #signup-modal .modal,
+html[data-theme="dark"] #signin-modal .modal,
+html[data-theme="dark"] #event-modal .modal,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .modal-box {
+    background: var(--ku-surface);
+    color: var(--ku-text);
+    border: 1px solid var(--ku-border);
+}
+
+html[data-theme="dark"] #signup-modal .modal-head h3,
+html[data-theme="dark"] #signin-modal .modal-head h3,
+html[data-theme="dark"] .modal-head h3,
+html[data-theme="dark"] .modal-title {
+    color: var(--ku-text);
+}
+
+html[data-theme="dark"] #signup-modal .modal > p,
+html[data-theme="dark"] #signin-modal .modal > p,
+html[data-theme="dark"] #signup-form label,
+html[data-theme="dark"] #signin-form label {
+    color: var(--ku-muted);
+}
+
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background: var(--ku-surface-alt);
+    color: var(--ku-text);
+    border-color: var(--ku-border);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #93AECB;
+}
+
+html[data-theme="dark"] .nav-dropdown-menu {
+    background: var(--ku-surface);
+    border-color: var(--ku-border);
+}
+
+html[data-theme="dark"] .nav-dropdown-menu a,
+html[data-theme="dark"] .nav-dropdown-menu button {
+    color: var(--ku-text);
 }
 
 /* =========================================================
