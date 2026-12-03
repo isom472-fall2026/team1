@@ -308,6 +308,7 @@ html[data-theme="dark"] .site-header .nav-dropdown-menu a.active {
         url("../images/ku-campus-hero.png") center / cover no-repeat;
     color: #FFFFFF;
     border-block-end: 4px solid var(--ku-blue);
+    grid-template-columns: 1fr;
 }
 
 .hero::before {
@@ -322,9 +323,7 @@ html[data-theme="dark"] .site-header .nav-dropdown-menu a.active {
 }
 
 .events-page-header {
-    background:
-        linear-gradient(135deg, rgba(0, 28, 61, 0.90) 0%, rgba(0, 40, 86, 0.80) 60%, rgba(9, 121, 160, 0.68) 100%),
-        url("../images/ku-campus-banner.jpg") center / cover no-repeat;
+    background: linear-gradient(135deg, var(--ku-navy-deep) 0%, var(--ku-navy) 58%, var(--ku-blue-dark) 100%);
     border-inline-start: 5px solid var(--ku-yellow);
     border-radius: var(--ku-radius);
     box-shadow: var(--ku-shadow);
