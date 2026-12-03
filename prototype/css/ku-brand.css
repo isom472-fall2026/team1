@@ -303,16 +303,61 @@ html[data-theme="dark"] .site-header .nav-dropdown-menu a.active {
 ========================================================= */
 
 .hero {
-    background:
-        linear-gradient(135deg, rgba(0, 28, 61, 0.86) 0%, rgba(0, 40, 86, 0.74) 55%, rgba(9, 121, 160, 0.62) 100%),
-        url("../images/ku-campus-hero.png") center / cover no-repeat;
+    position: relative;
+    isolation: isolate;
+    min-block-size: clamp(380px, 56dvh, 560px);
+    padding: clamp(52px, 7vw, 96px) clamp(28px, 5vw, 64px);
+    background: var(--ku-navy-deep);
     color: #FFFFFF;
-    border-block-end: 4px solid var(--ku-blue);
+    border-block-end: 4px solid var(--ku-yellow);
     grid-template-columns: 1fr;
+    align-content: center;
+    overflow: hidden;
 }
 
 .hero::before {
-    background: linear-gradient(135deg, rgba(0, 28, 61, 0.45) 0%, rgba(0, 40, 86, 0.32) 60%, rgba(13, 171, 226, 0.22) 100%);
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: url("../images/ku-campus-hero.png") center / cover no-repeat;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero::before {
+        animation: kuHeroZoom 22s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes kuHeroZoom {
+    0% {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+    100% {
+        transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+    }
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+        105deg,
+        rgba(0, 28, 61, 0.88) 0%,
+        rgba(0, 40, 86, 0.70) 48%,
+        rgba(9, 121, 160, 0.36) 100%
+    );
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-inline-size: 640px;
 }
 
 .hero h1,
