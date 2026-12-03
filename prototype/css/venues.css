@@ -273,7 +273,7 @@ html[data-theme="dark"] .capacity-validation-msg {
 }
 
 html[data-theme="dark"] .venue-name {
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 .venue-card-body {
@@ -328,7 +328,7 @@ html[data-theme="dark"] .detail-value.capacity-invalid {
 }
 
 html[data-theme="dark"] .detail-value.capacity-valid {
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 /* Empty State / Loading State */
