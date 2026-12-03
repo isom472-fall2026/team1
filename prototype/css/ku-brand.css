@@ -81,6 +81,7 @@
 
     accent-color: var(--ku-blue);
     scrollbar-color: var(--ku-navy-mid) var(--ku-bg);
+    scrollbar-gutter: stable;
 }
 
 html[data-theme="light"] {
@@ -170,6 +171,13 @@ h1, h2, h3, h4, h5, h6 {
     font-family: var(--ku-font);
     color: var(--ku-text);
     letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+p,
+.muted,
+.event-description {
+    text-wrap: pretty;
 }
 
 ::selection {
@@ -635,8 +643,10 @@ textarea:user-invalid {
     margin: 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow: clip;
+    text-wrap: balance;
 }
 
 .event-card .event-info,
@@ -715,6 +725,10 @@ dialog.event-dialog {
     border-block-start: 5px solid var(--ku-navy);
     border-radius: 18px;
     box-shadow: 0 24px 64px rgba(0, 28, 61, 0.28);
+    overscroll-behavior: contain;
+    max-block-size: min(88dvh, 820px);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
 }
 
 html[data-theme="dark"] .modal-content,
@@ -732,13 +746,94 @@ html[data-theme="dark"] .event-modal-card {
     padding: 14px 16px;
 }
 
+/* =========================================================
+   MODERN GRID, STATS, FORMS & TABLES ACROSS ALL PAGES
+========================================================= */
+
+.events-grid,
+.coordinator-grid,
+.venues-grid,
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(295px, 100%), 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.events-grid > *,
+.coordinator-grid > *,
+.venues-grid > *,
+.actions-grid > *,
+.event-card > *,
+.events-page-card > * {
+    min-inline-size: 0;
+}
+
+.stat-number,
+.metric-value,
+.tab-count,
+.filter-tab-count,
+.bookings-count-badge {
+    font-variant-numeric: tabular-nums;
+}
+
+.stats-row,
+.summary-grid,
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    gap: 16px;
+}
+
+.stat-box,
+.summary-card {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-tabs,
+.roster-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: 8px;
+}
+
+.create-event-card,
+.form-card,
+.assign-card,
+.auth-card {
+    background: var(--ku-surface);
+    border: 1px solid var(--ku-border);
+    border-block-start: 4px solid var(--ku-navy);
+    border-radius: var(--ku-radius);
+    box-shadow: var(--ku-shadow);
+}
+
+html[data-theme="dark"] .create-event-card,
+html[data-theme="dark"] .form-card,
+html[data-theme="dark"] .assign-card,
+html[data-theme="dark"] .auth-card {
+    border-block-start-color: var(--ku-blue);
+}
+
 /* Roster & Dashboard Tables */
 .roster-table-wrap,
 .table-wrap {
     border: 1px solid var(--ku-border);
     border-radius: 14px;
     box-shadow: var(--ku-shadow);
-    overflow: hidden;
+    overflow-x: auto;
+}
+
+.roster-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.roster-table tbody tr:hover {
+    background: rgba(13, 171, 226, 0.06);
 }
 
 .roster-table thead th {
