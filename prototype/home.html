@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#7F1023">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#002856">
 
-    <title>AUK Events | American University of Kuwait</title>
+    <title>KU Events | Kuwait University</title>
+    <link rel="icon" type="image/png" href="images/ku-emblem.png">
     <link rel="stylesheet" href="css/home.css">
 
     <script>
@@ -36,6 +38,7 @@
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/signup.css">
     <link rel="stylesheet" href="css/signin.css">
+    <link rel="stylesheet" href="css/ku-brand.css">
     <!-- Supabase public client -->
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script defer src="../js/config.js"></script>
@@ -53,8 +56,8 @@
         <nav class="container modern-navbar" aria-label="Main navigation">
             <!-- LOGO -->
             <a href="home.html" class="logo">
-                <span class="logo-icon" aria-hidden="true">A</span>
-                <span>AUK Events</span>
+                <span class="logo-icon" aria-hidden="true"><img src="images/ku-emblem.png" alt="" class="logo-img"></span>
+                <span>KU Events</span>
             </a>
 
             <!-- MAIN NAVIGATION LINKS -->
@@ -190,7 +193,7 @@
             <div class="hero-content">
 
                 <span class="eyebrow">
-                    AMERICAN UNIVERSITY OF KUWAIT
+                    KUWAIT UNIVERSITY
                 </span>
 
                 <h1 data-i18n="heroTitle">
@@ -292,7 +295,7 @@
                     </h2>
 
                     <p class="muted" data-i18n="eventsSubtitle">
-                        Explore what's happening next at AUK.
+                        Explore what's happening next at KU.
                     </p>
                 </div>
                 <a href="events.html" class="btn btn-outline" id="show-all-events" data-i18n="viewAllEvents">
@@ -413,7 +416,7 @@
             </div>
 
             <p data-i18n="signupSubtitle">
-                Join the AUK Events community.
+                Join the KU Events community.
             </p>
 
             <form id="signup-form" class="auth-form">
@@ -532,7 +535,7 @@
             </div>
 
             <p data-i18n="signinSubtitle">
-                Access your AUK Events account.
+                Access your KU Events account.
             </p>
 
             <form id="signin-form" class="auth-form" novalidate>
@@ -581,7 +584,7 @@
 
         <p>
             © <span id="current-year"></span>
-            AUK Events &amp; Workshop Attendance System
+            KU Events &amp; Workshop Attendance System
         </p>
 
     </footer>

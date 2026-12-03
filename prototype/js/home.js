@@ -56,7 +56,7 @@ const translations = {
         browseDescription:
             "Find workshops and activities around campus.",
         eventsSubtitle:
-            "Explore what's happening next at AUK.",
+            "Explore what's happening next at KU.",
         viewAllEvents: "View All Events",
         showLess: "Show Fewer Events",
         stayConnected: "Stay Connected with Campus Life",
@@ -84,7 +84,7 @@ const translations = {
         notConnected: "Unable to connect to Supabase.",
         signUp: "Sign Up",
         signupTitle: "Create Your Account",
-        signupSubtitle: "Join the AUK Events community.",
+        signupSubtitle: "Join the KU Events community.",
         fullName: "Full Name",
         email: "Email Address",
         phoneNumber: "Phone Number",
@@ -98,7 +98,7 @@ const translations = {
         createAccount: "Create Account",
         signIn: "Sign In",
         signinTitle: "Sign In",
-        signinSubtitle: "Access your AUK Events account.",
+        signinSubtitle: "Access your KU Events account.",
         dontHaveAccount: "Don't have an account? Sign up",
         alreadyHaveAccount: "Already have an account? Sign in",
         signOut: "Sign Out",
@@ -151,7 +151,7 @@ const translations = {
         browseDescription:
             "اكتشف ورش العمل والأنشطة داخل الجامعة.",
         eventsSubtitle:
-            "اكتشف الفعاليات القادمة في الجامعة الأمريكية بالكويت.",
+            "اكتشف الفعاليات القادمة في جامعة الكويت.",
         viewAllEvents: "عرض جميع الفعاليات",
         showLess: "عرض فعاليات أقل",
         stayConnected: "ابقَ على تواصل مع الحياة الجامعية",
@@ -648,12 +648,6 @@ function renderEvents() {
                     ${escapeHTML(event.title)}
                 </h3>
 
-                <p class="event-description">
-                    ${escapeHTML(
-            event.description || "No description available."
-        )}
-                </p>
-
                 <div class="event-info">
 
                     <p>
@@ -662,25 +656,8 @@ function renderEvents() {
                     </p>
 
                     <p>
-                        <strong>${escapeHTML(t("timeLabel"))}:</strong>
-                        ${escapeHTML(formatTimeRange(event))}
-                    </p>
-
-                    <p>
                         <strong>${escapeHTML(t("venueLabel"))}:</strong>
                         ${escapeHTML(venueName)}
-                    </p>
-
-                    <p>
-                        <strong>${escapeHTML(t("capacityLabel"))}:</strong>
-                        ${escapeHTML((() => {
-            const total = event.capacity;
-            const reserved = reservedCountsMap.get(Number(event.event_id)) || 0;
-            if (total != null && total !== "") {
-                return `${reserved}/${total}`;
-            }
-            return "—";
-        })())}
                     </p>
 
                 </div>
@@ -783,7 +760,7 @@ function openEventModal(event) {
     if (/^\d{8}$/.test(ymd)) {
         const params = new URLSearchParams({
             action: "TEMPLATE",
-            text: `[AUK] ${event.title || "Event"}`,
+            text: `[KU] ${event.title || "Event"}`,
             dates: `${ymd}T${start}00/${ymd}T${end}00`,
             details: event.description || "",
             location: venueName

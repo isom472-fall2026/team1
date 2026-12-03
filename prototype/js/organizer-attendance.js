@@ -708,7 +708,7 @@
 
             const headingKey = isPastEventMode ? "historyHeading" : "rosterHeading";
             const eyebrowKey = isPastEventMode ? "historyEyebrow" : "rosterEyebrow";
-            document.title = `${t(headingKey)} | AUK Events`;
+            document.title = `${t(headingKey)} | KU Events`;
 
             const eyebrowEl = document.querySelector('[data-i18n="rosterEyebrow"]');
             if (eyebrowEl) eyebrowEl.textContent = t(eyebrowKey);

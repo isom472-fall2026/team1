@@ -1,5 +1,5 @@
 /* =========================================================
-   AUK EVENTS — ORGANIZER DOOR CHECK-IN ROSTER STYLES
+   KU EVENTS — ORGANIZER DOOR CHECK-IN ROSTER STYLES
 ========================================================= */
 
 .roster-top-bar {
@@ -247,7 +247,7 @@ html[data-theme="dark"] .btn-select-waitlist {
 }
 
 .roster-table tbody tr:hover {
-    background: rgba(127, 16, 35, 0.025);
+    background: rgba(0, 40, 86, 0.025);
 }
 
 .attendee-name {
@@ -323,7 +323,7 @@ html[data-theme="dark"] .booking-status-badge.status-invalid {
 }
 
 .btn-mark-present:hover:not(:disabled) {
-    background: #640d1b;
+    background: #001C3D;
 }
 
 .btn-mark-present:active:not(:disabled) {
@@ -410,7 +410,7 @@ html[data-theme="dark"] .waitlist-error-note {
 }
 
 .btn-edit-checkin:hover:not(:disabled) {
-    background: rgba(127, 16, 35, 0.08);
+    background: rgba(0, 40, 86, 0.08);
     border-color: var(--navy);
     color: var(--navy);
 }
@@ -452,7 +452,7 @@ html[data-theme="dark"] .btn-edit-checkin:hover:not(:disabled) {
 }
 
 .btn-save-checkin:hover:not(:disabled) {
-    background: #640d1b;
+    background: #001C3D;
 }
 
 .btn-save-checkin:disabled {

@@ -40,8 +40,8 @@
 
 #signin-form input:focus {
     outline: none;
-    border-color: #7f1023;
-    box-shadow: 0 0 0 3px rgba(127, 16, 35, 0.12);
+    border-color: #002856;
+    box-shadow: 0 0 0 3px rgba(0, 40, 86, 0.12);
 }
 
 .password-wrapper {
@@ -66,8 +66,8 @@
 
 .password-wrapper input:focus {
     outline: none;
-    border-color: #7f1023;
-    box-shadow: 0 0 0 3px rgba(127, 16, 35, 0.12);
+    border-color: #002856;
+    box-shadow: 0 0 0 3px rgba(0, 40, 86, 0.12);
 }
 
 .password-toggle-btn {
@@ -77,7 +77,7 @@
     transform: translateY(-50%);
     background: #f2f2f2;
     border: 1px solid #d5d9e0;
-    color: #7f1023;
+    color: #002856;
     font-size: 13px;
     font-weight: 600;
     padding: 5px 12px;
@@ -127,7 +127,7 @@ html[dir="rtl"] .password-toggle-btn {
     margin-top: 10px;
     border: none;
     border-radius: 10px;
-    background: #7f1023;
+    background: #002856;
     color: #ffffff;
     font-size: 15px;
     font-weight: 700;
@@ -170,7 +170,7 @@ html[dir="rtl"] .password-toggle-btn {
 }
 
 .auth-switch a {
-    color: #7f1023;
+    color: #002856;
     font-weight: 600;
     text-decoration: underline;
     margin-inline-start: 4px;

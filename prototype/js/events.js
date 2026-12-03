@@ -1,7 +1,7 @@
 "use strict";
 
 /* =========================================================
-   AUK EVENTS — EVENTS PAGE
+   KU EVENTS — EVENTS PAGE
 ========================================================= */
 
 const $ = (id) => document.getElementById(id);
@@ -51,10 +51,10 @@ const translations = {
         signIn: "Sign In",
         signOut: "Sign Out",
 
-        eventsEyebrow: "AUK CAMPUS ACTIVITIES",
+        eventsEyebrow: "KU CAMPUS ACTIVITIES",
         allEventsHeading: "Discover Upcoming Events",
         allEventsSubtitle:
-            "Explore upcoming workshops, seminars, and campus activities at the American University of Kuwait.",
+            "Explore upcoming workshops, seminars, and campus activities at the Kuwait University.",
 
         upcomingEvents: "Upcoming Events",
         browseEvents: "Browse Events",
@@ -142,10 +142,10 @@ const translations = {
         signIn: "تسجيل الدخول",
         signOut: "تسجيل الخروج",
 
-        eventsEyebrow: "فعاليات الجامعة الأمريكية في الكويت",
+        eventsEyebrow: "فعاليات جامعة الكويت",
         allEventsHeading: "اكتشف الفعاليات القادمة",
         allEventsSubtitle:
-            "استكشف ورش العمل والندوات والأنشطة القادمة في الجامعة الأمريكية في الكويت.",
+            "استكشف ورش العمل والندوات والأنشطة القادمة في جامعة الكويت.",
 
         upcomingEvents: "الفعاليات القادمة",
         browseEvents: "تصفح الفعاليات",
@@ -1043,9 +1043,6 @@ function renderEvents() {
 
     grid.innerHTML = filtered.map((event) => {
         const title = escapeHTML(event.title || t("untitledEvent"));
-        const description = escapeHTML(
-            event.description || t("noDescription")
-        );
         const type = escapeHTML(
             translateEventType(event.event_type)
         );
@@ -1071,10 +1068,6 @@ function renderEvents() {
 
                 <h3>${title}</h3>
 
-                <p class="event-description">
-                    ${description}
-                </p>
-
                 <div class="event-info">
 
                     ${eventInfo(
@@ -1084,28 +1077,9 @@ function renderEvents() {
         )}
 
                     ${eventInfo(
-            "🕒",
-            t("timeLabel"),
-            formatTimeRange(event)
-        )}
-
-                    ${eventInfo(
             "📍",
             t("venueLabel"),
             getVenueName(event)
-        )}
-
-                    ${eventInfo(
-            "👥",
-            t("capacityLabel"),
-            (() => {
-                const total = event.capacity;
-                const reserved = reservedCountsMap.get(Number(event.event_id)) || 0;
-                if (total != null && total !== "") {
-                    return `${reserved}/${total}`;
-                }
-                return "—";
-            })()
         )}
 
                 </div>
@@ -1156,7 +1130,7 @@ function getGoogleCalendarLink(event) {
 
     const params = new URLSearchParams({
         action: "TEMPLATE",
-        text: event.title || "AUK Event",
+        text: event.title || "KU Event",
         dates: `${start}/${end}`,
         details: event.description || "",
         location: getVenueName(event),

@@ -37,7 +37,7 @@ const translations = {
         createEvent: "+ Create Event",
         createVenue: "+ Create Venue",
         signOut: "Sign Out",
-        profileEyebrow: "AUK EVENTS",
+        profileEyebrow: "KU EVENTS",
         profileHeading: "Account Information",
         profileSubtitle:
             "Update your contact details below. University credentials and roles are read-only.",
@@ -71,7 +71,7 @@ const translations = {
         notApplicable: "Not applicable",
         roleUnavailable: "Role unavailable",
         typeUnavailable: "Attendee type unavailable",
-        memberSubtitle: "AUK Campus Community Member",
+        memberSubtitle: "KU Campus Community Member",
         signedOutSuccess: "Signed out successfully.",
         attendanceHistory: "Attendance History",
         attendanceHistorySubtitle:
@@ -127,7 +127,7 @@ const translations = {
         notApplicable: "غير منطبق",
         roleUnavailable: "الدور غير متوفر",
         typeUnavailable: "نوع المشارك غير متوفر",
-        memberSubtitle: "عضو مجتمع الجامعة الأمريكية بالكويت",
+        memberSubtitle: "عضو مجتمع جامعة الكويت",
         signedOutSuccess: "تم تسجيل الخروج بنجاح.",
         attendanceHistory: "سجل الحضور",
         attendanceHistorySubtitle:

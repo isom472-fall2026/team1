@@ -1,0 +1,806 @@
+/* =========================================================
+   KU EVENTS — KUWAIT UNIVERSITY MODERN DESIGN SYSTEM
+   Official Kuwait University Palette (brand.ku.edu.kw & ku.edu.kw):
+     - Primary Navy:   #002856
+     - Deep Navy:      #001C3D
+     - Sky Blue:       #0DABE2
+     - Official Yellow:#F8D81B
+   Loaded last in <head> to unify every page with a modern
+   university portal look while preserving all layout & logic.
+========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap");
+
+:root {
+    color-scheme: light dark;
+
+    /* Official Kuwait University Brand Palette */
+    --ku-navy: #002856;
+    --ku-navy-deep: #001C3D;
+    --ku-navy-mid: #546F8E;
+    --ku-navy-muted: #8A9CB1;
+    --ku-blue: #0DABE2;
+    --ku-blue-dark: #0979A0;
+    --ku-blue-soft: #E7F7FC;
+    --ku-yellow: #F8D81B;
+    --ku-yellow-hover: #E5C514;
+    --ku-gray: #DBD9DA;
+
+    /* Surfaces & Text */
+    --ku-bg: #F4F7FB;
+    --ku-surface: #FFFFFF;
+    --ku-surface-alt: #F9FBFD;
+    --ku-text: #002856;
+    --ku-text-body: #1E293B;
+    --ku-muted: #546F8E;
+    --ku-border: #D0DAE6;
+    --ku-soft: #EEF4FA;
+    --ku-shadow: 0 8px 24px rgba(0, 40, 86, 0.08);
+    --ku-shadow-hover: 0 16px 36px rgba(0, 40, 86, 0.14);
+    --ku-radius: 16px;
+
+    --ku-font: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+
+    /* Remap existing page CSS variables cleanly to KU identity */
+    --navy: var(--ku-navy);
+    --navy-dark: var(--ku-navy-deep);
+    --burgundy: var(--ku-navy);
+    --burgundy-hover: var(--ku-navy-deep);
+    --gold: var(--ku-yellow);
+    --bg: var(--ku-bg);
+    --card: var(--ku-surface);
+    --text: var(--ku-text);
+    --muted: var(--ku-muted);
+    --border: var(--ku-border);
+    --soft: var(--ku-soft);
+    --shadow: var(--ku-shadow);
+    --radius: var(--ku-radius);
+
+    /* Navbar CSS variables */
+    --navbar-maroon: var(--ku-navy);
+    --navbar-maroon-dark: var(--ku-navy-deep);
+    --navbar-gold: var(--ku-yellow);
+    --navbar-surface: var(--ku-surface);
+    --navbar-text: var(--ku-text);
+    --navbar-muted: var(--ku-muted);
+    --navbar-border: var(--ku-border);
+    --navbar-soft: var(--ku-blue-soft);
+
+    /* Events CSS variables */
+    --events-maroon: var(--ku-navy);
+    --events-maroon-dark: var(--ku-navy-deep);
+    --events-maroon-hover: var(--ku-blue-dark);
+    --events-gold: var(--ku-yellow);
+    --events-surface: var(--ku-surface);
+    --events-background: var(--ku-bg);
+    --events-text: var(--ku-text);
+    --events-muted: var(--ku-muted);
+    --events-border: var(--ku-border);
+    --events-soft: var(--ku-soft);
+    --events-shadow: var(--ku-shadow);
+
+    accent-color: var(--ku-blue);
+    scrollbar-color: var(--ku-navy-mid) var(--ku-bg);
+}
+
+html[data-theme="light"] {
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --ku-bg: #061322;
+    --ku-surface: #0C213A;
+    --ku-surface-alt: #102A4A;
+    --ku-text: #F0F6FC;
+    --ku-text-body: #E2ECF7;
+    --ku-muted: #98B2CE;
+    --ku-border: #1E3E66;
+    --ku-soft: #133154;
+    --ku-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+    --ku-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.5);
+
+    --bg: var(--ku-bg);
+    --card: var(--ku-surface);
+    --text: var(--ku-text);
+    --muted: var(--ku-muted);
+    --border: var(--ku-border);
+    --soft: var(--ku-soft);
+    --shadow: var(--ku-shadow);
+
+    --navbar-surface: #0C213A;
+    --navbar-text: #F0F6FC;
+    --navbar-muted: #98B2CE;
+    --navbar-border: #1E3E66;
+    --navbar-soft: #133154;
+
+    --events-surface: #0C213A;
+    --events-background: #061322;
+    --events-text: #F0F6FC;
+    --events-muted: #98B2CE;
+    --events-border: #1E3E66;
+    --events-soft: #133154;
+    --events-shadow: var(--ku-shadow);
+
+    scrollbar-color: var(--ku-blue) var(--ku-bg);
+}
+
+/* Fallback WebKit scrollbar only for browsers lacking scrollbar-color */
+@supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--ku-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--ku-navy-mid);
+        border-radius: 6px;
+    }
+}
+
+/* =========================================================
+   TYPOGRAPHY & GLOBAL SURFACES
+========================================================= */
+
+body {
+    font-family: var(--ku-font);
+    background-color: var(--ku-bg);
+    background-image:
+        radial-gradient(circle at 10% 0%, rgba(13, 171, 226, 0.08) 0%, transparent 42%),
+        linear-gradient(180deg, #EAF2FA 0%, var(--ku-bg) 340px);
+    color: var(--ku-text);
+}
+
+html[data-theme="dark"] body {
+    background-image:
+        radial-gradient(circle at 10% 0%, rgba(13, 171, 226, 0.12) 0%, transparent 42%),
+        linear-gradient(180deg, #091B30 0%, var(--ku-bg) 360px);
+}
+
+html[lang="ar"] body {
+    font-family: var(--ku-font);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--ku-font);
+    color: var(--ku-text);
+    letter-spacing: -0.01em;
+}
+
+::selection {
+    background: rgba(13, 171, 226, 0.25);
+    color: var(--ku-navy-deep);
+}
+
+html[data-theme="dark"] ::selection {
+    background: rgba(13, 171, 226, 0.35);
+    color: #FFFFFF;
+}
+
+/* Accessible focus rings (WCAG 2.4.7 / 1.4.11 >= 3:1) */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--ku-blue);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   NAVIGATION BAR (Modern Kuwait University Header)
+========================================================= */
+
+.site-header {
+    background: linear-gradient(95deg, var(--ku-navy-deep) 0%, var(--ku-navy) 60%, #003A70 100%);
+    border-block-end: 3px solid var(--ku-yellow);
+    box-shadow: 0 6px 24px rgba(0, 28, 61, 0.22);
+    backdrop-filter: blur(8px);
+}
+
+.site-header .logo {
+    font-family: var(--ku-font);
+    font-weight: 800;
+    color: #FFFFFF;
+    gap: 10px;
+}
+
+.site-header .logo-icon,
+.logo-icon {
+    background: #FFFFFF;
+    color: var(--ku-navy);
+    padding: 3px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(248, 216, 27, 0.9);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.site-header .logo-icon .logo-img,
+.logo-icon .logo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.site-header .modern-nav-links .nav-link {
+    position: relative;
+    min-block-size: 40px;
+    font-family: var(--ku-font);
+    font-weight: 600;
+    border-radius: 10px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.site-header .modern-nav-links .nav-link[aria-current="page"],
+.site-header .modern-nav-links .nav-link.active {
+    background: rgba(13, 171, 226, 0.22);
+    color: #FFFFFF;
+}
+
+.site-header .modern-nav-links .nav-link[aria-current="page"]::after,
+.site-header .modern-nav-links .nav-link.active::after {
+    content: "";
+    position: absolute;
+    inset-inline: 12px;
+    inset-block-end: 5px;
+    block-size: 3px;
+    border-radius: 999px;
+    background: var(--ku-yellow);
+}
+
+.site-header .modern-nav-links .nav-link:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.site-header .nav-signup-btn {
+    background: var(--ku-yellow);
+    color: var(--ku-navy-deep);
+    font-weight: 800;
+    border: 1px solid var(--ku-yellow);
+    border-radius: 10px;
+}
+
+.site-header .nav-signup-btn:hover {
+    background: var(--ku-yellow-hover);
+}
+
+.site-header .nav-dropdown-menu {
+    border-radius: 14px;
+    border: 1px solid var(--ku-border);
+    box-shadow: var(--ku-shadow-hover);
+}
+
+.site-header .nav-dropdown-menu a:hover,
+.site-header .nav-dropdown-menu button:hover,
+.site-header .nav-dropdown-menu a.active {
+    background: var(--ku-blue-soft);
+    color: var(--ku-navy);
+}
+
+html[data-theme="dark"] .site-header .nav-dropdown-menu a:hover,
+html[data-theme="dark"] .site-header .nav-dropdown-menu button:hover,
+html[data-theme="dark"] .site-header .nav-dropdown-menu a.active {
+    background: var(--ku-soft);
+    color: var(--ku-yellow);
+}
+
+/* =========================================================
+   HERO & HEADER BANNERS
+========================================================= */
+
+.hero {
+    background: linear-gradient(135deg, var(--ku-navy-deep) 0%, var(--ku-navy) 55%, var(--ku-blue-dark) 100%);
+    color: #FFFFFF;
+    border-block-end: 4px solid var(--ku-blue);
+}
+
+.hero::before {
+    background: linear-gradient(135deg, rgba(0, 28, 61, 0.94) 0%, rgba(0, 40, 86, 0.88) 58%, rgba(13, 171, 226, 0.62) 100%);
+}
+
+.hero h1,
+.hero p,
+.events-page-header h1,
+.events-page-header p {
+    color: #FFFFFF;
+}
+
+.events-page-header {
+    background: linear-gradient(135deg, var(--ku-navy-deep) 0%, var(--ku-navy) 58%, var(--ku-blue-dark) 100%);
+    border-inline-start: 5px solid var(--ku-yellow);
+    border-radius: var(--ku-radius);
+    box-shadow: var(--ku-shadow);
+}
+
+.coordinator-header-card,
+.profile-card {
+    background: var(--ku-surface);
+    border: 1px solid var(--ku-border);
+    border-block-start: 4px solid var(--ku-navy);
+    border-radius: var(--ku-radius);
+    box-shadow: var(--ku-shadow);
+}
+
+html[data-theme="dark"] .coordinator-header-card,
+html[data-theme="dark"] .profile-card {
+    border-block-start-color: var(--ku-blue);
+}
+
+.coordinator-header-card h1,
+.profile-header-info h1,
+.section-heading h2 {
+    color: var(--ku-text);
+    border-inline-start: 4px solid var(--ku-blue);
+    padding-inline-start: 14px;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--ku-blue-soft);
+    color: var(--ku-navy);
+    border: 1px solid rgba(13, 171, 226, 0.35);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.hero .eyebrow,
+.events-page-header .eyebrow {
+    background: rgba(248, 216, 27, 0.16);
+    color: var(--ku-yellow);
+    border-color: rgba(248, 216, 27, 0.45);
+}
+
+html[data-theme="dark"] .eyebrow {
+    background: rgba(13, 171, 226, 0.16);
+    color: #72CCFD;
+    border-color: rgba(13, 171, 226, 0.4);
+}
+
+/* =========================================================
+   PORTAL TABS, FILTERS & CARDS
+========================================================= */
+
+.filter-tabs,
+.filter-bar,
+.events-filter-bar {
+    background: var(--ku-surface);
+    border: 1px solid var(--ku-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0, 40, 86, 0.05);
+}
+
+.tab-btn,
+.filter-btn,
+.category-chip {
+    min-block-size: 38px;
+    font-family: var(--ku-font);
+    font-weight: 700;
+    border-radius: 999px;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.tab-btn:hover:not(.active),
+.filter-btn:hover:not(.active),
+.category-chip:hover:not(.active) {
+    background: var(--ku-blue-soft);
+    color: var(--ku-navy);
+}
+
+html[data-theme="dark"] .tab-btn:hover:not(.active),
+html[data-theme="dark"] .filter-btn:hover:not(.active) {
+    background: var(--ku-soft);
+    color: #72CCFD;
+}
+
+.tab-btn.active,
+.filter-btn.active,
+.category-chip.active {
+    background: var(--ku-navy);
+    color: #FFFFFF;
+    border-color: var(--ku-navy);
+}
+
+html[data-theme="dark"] .tab-btn.active,
+html[data-theme="dark"] .filter-btn.active {
+    background: var(--ku-blue);
+    color: var(--ku-navy-deep);
+    border-color: var(--ku-blue);
+}
+
+.event-card,
+.events-page-card,
+.coordinator-card,
+.booking-card,
+.venue-card,
+.action-card,
+.summary-card,
+.stat-box {
+    background: var(--ku-surface);
+    border: 1px solid var(--ku-border);
+    border-block-start: 3px solid var(--ku-blue);
+    border-radius: var(--ku-radius);
+    box-shadow: var(--ku-shadow);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .event-card,
+    .events-page-card,
+    .coordinator-card,
+    .booking-card,
+    .venue-card,
+    .action-card,
+    .stat-box {
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .event-card:hover,
+    .events-page-card:hover,
+    .coordinator-card:hover,
+    .booking-card:hover,
+    .venue-card:hover,
+    .action-card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+.event-card:hover,
+.events-page-card:hover,
+.coordinator-card:hover,
+.booking-card:hover,
+.venue-card:hover,
+.action-card:hover {
+    box-shadow: var(--ku-shadow-hover);
+    border-color: var(--ku-blue);
+}
+
+.stat-number {
+    color: var(--ku-navy);
+}
+
+html[data-theme="dark"] .stat-number {
+    color: #72CCFD;
+}
+
+.event-type,
+.category-badge {
+    background: var(--ku-blue-soft);
+    color: var(--ku-navy);
+    border: 1px solid rgba(13, 171, 226, 0.35);
+    font-weight: 700;
+}
+
+html[data-theme="dark"] .event-type,
+html[data-theme="dark"] .category-badge {
+    background: rgba(13, 171, 226, 0.18);
+    color: #72CCFD;
+    border-color: rgba(13, 171, 226, 0.38);
+}
+
+/* =========================================================
+   BUTTONS & FORMS
+========================================================= */
+
+.btn-gold,
+.btn-primary,
+.reserve-btn {
+    min-block-size: 40px;
+    background: var(--ku-navy);
+    color: #FFFFFF;
+    border: 1.5px solid var(--ku-navy);
+    font-family: var(--ku-font);
+    font-weight: 700;
+    border-radius: 10px;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-gold:hover:not(:disabled),
+.btn-primary:hover:not(:disabled),
+.reserve-btn:hover:not(:disabled) {
+    background: var(--ku-navy-deep);
+    border-color: var(--ku-blue);
+}
+
+html[data-theme="dark"] .btn-gold,
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .reserve-btn {
+    background: var(--ku-blue);
+    color: var(--ku-navy-deep);
+    border-color: var(--ku-blue);
+}
+
+html[data-theme="dark"] .btn-gold:hover:not(:disabled),
+html[data-theme="dark"] .btn-primary:hover:not(:disabled),
+html[data-theme="dark"] .reserve-btn:hover:not(:disabled) {
+    background: #72CCFD;
+    border-color: #72CCFD;
+}
+
+.btn-outline,
+.view-details-btn,
+.btn-secondary {
+    min-block-size: 40px;
+    background: transparent;
+    color: var(--ku-navy);
+    border: 1.5px solid var(--ku-blue-dark);
+    font-family: var(--ku-font);
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+.btn-outline:hover:not(:disabled),
+.view-details-btn:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled) {
+    background: var(--ku-blue-soft);
+    border-color: var(--ku-navy);
+}
+
+html[data-theme="dark"] .btn-outline,
+html[data-theme="dark"] .view-details-btn,
+html[data-theme="dark"] .btn-secondary {
+    color: #72CCFD;
+    border-color: var(--ku-blue);
+}
+
+html[data-theme="dark"] .btn-outline:hover:not(:disabled),
+html[data-theme="dark"] .view-details-btn:hover:not(:disabled) {
+    background: rgba(13, 171, 226, 0.16);
+}
+
+.hero .btn-gold,
+.hero .btn-primary {
+    background: var(--ku-yellow);
+    color: var(--ku-navy-deep);
+    border-color: var(--ku-yellow);
+}
+
+.hero .btn-gold:hover:not(:disabled),
+.hero .btn-primary:hover:not(:disabled) {
+    background: var(--ku-yellow-hover);
+    border-color: var(--ku-yellow-hover);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+    border-radius: 10px;
+    font-family: var(--ku-font);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+select:focus,
+textarea:focus {
+    border-color: var(--ku-blue);
+    box-shadow: 0 0 0 3px rgba(13, 171, 226, 0.18);
+}
+
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+    border-color: #DC2626;
+}
+
+.search-wrap:focus-within,
+.venue-search-wrap:focus-within,
+.events-search-wrap:focus-within {
+    border-color: var(--ku-blue);
+    box-shadow: 0 0 0 4px rgba(13, 171, 226, 0.16);
+}
+
+.profile-avatar {
+    background: linear-gradient(135deg, var(--ku-navy) 0%, var(--ku-blue) 100%);
+    color: #FFFFFF;
+    border: 3px solid var(--ku-yellow);
+    box-shadow: 0 6px 18px rgba(0, 40, 86, 0.24);
+}
+
+/* =========================================================
+   PROFESSIONAL PORTAL POLISH (Cards, Modals, Tables, Hero)
+========================================================= */
+
+.hero-content h1 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.hero-content p {
+    font-size: 1.06rem;
+    line-height: 1.65;
+    opacity: 0.94;
+}
+
+.event-card,
+.events-page-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    gap: 12px;
+}
+
+.event-card h3,
+.events-page-card h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.event-card .event-info,
+.events-page-card .event-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 6px;
+    border-block-start: 1px solid var(--ku-border);
+    margin-block-start: 2px;
+}
+
+.event-card .event-info p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ku-muted);
+}
+
+.event-card .event-info strong {
+    color: var(--ku-text);
+    font-weight: 700;
+}
+
+.event-card .event-footer,
+.events-page-card .event-card-actions {
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.event-detail-btn,
+.event-details-btn {
+    width: 100%;
+    min-block-size: 42px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    background: var(--ku-navy);
+    color: #FFFFFF;
+    border: 1.5px solid var(--ku-navy);
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.event-detail-btn:hover,
+.event-details-btn:hover {
+    background: var(--ku-navy-deep);
+    border-color: var(--ku-blue);
+}
+
+html[data-theme="dark"] .event-detail-btn,
+html[data-theme="dark"] .event-details-btn {
+    background: var(--ku-blue);
+    color: var(--ku-navy-deep);
+    border-color: var(--ku-blue);
+}
+
+html[data-theme="dark"] .event-detail-btn:hover,
+html[data-theme="dark"] .event-details-btn:hover {
+    background: #72CCFD;
+    border-color: #72CCFD;
+}
+
+/* Modal Dialog Polish */
+.modal,
+.event-modal,
+dialog.event-dialog {
+    backdrop-filter: blur(6px);
+}
+
+.modal-content,
+.modal-box,
+.event-modal-card {
+    background: var(--ku-surface);
+    color: var(--ku-text);
+    border: 1px solid var(--ku-border);
+    border-block-start: 5px solid var(--ku-navy);
+    border-radius: 18px;
+    box-shadow: 0 24px 64px rgba(0, 28, 61, 0.28);
+}
+
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .modal-box,
+html[data-theme="dark"] .event-modal-card {
+    border-block-start-color: var(--ku-blue);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+}
+
+.modal-meta,
+#modal-meta {
+    background: var(--ku-surface-alt);
+    border: 1px solid var(--ku-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+/* Roster & Dashboard Tables */
+.roster-table-wrap,
+.table-wrap {
+    border: 1px solid var(--ku-border);
+    border-radius: 14px;
+    box-shadow: var(--ku-shadow);
+    overflow: hidden;
+}
+
+.roster-table thead th {
+    background: var(--ku-soft);
+    color: var(--ku-navy);
+    font-weight: 800;
+}
+
+html[data-theme="dark"] .roster-table thead th {
+    background: var(--ku-soft);
+    color: #72CCFD;
+}
+
+/* =========================================================
+   FOOTER (Kuwait University Deep Navy Footer)
+========================================================= */
+
+footer,
+.site-footer {
+    background: var(--ku-navy-deep);
+    color: #DCE6F2;
+    border-block-start: 3px solid var(--ku-yellow);
+    padding-block: 26px;
+    padding-inline: 20px;
+    text-align: center;
+}
+
+footer p,
+.site-footer p {
+    color: #CBD8E6;
+    font-weight: 500;
+}
+
+/* =========================================================
+   FORCED COLORS MODE (Windows High Contrast Accessibility)
+========================================================= */
+
+@media (forced-colors: active) {
+    .site-header,
+    .event-card,
+    .events-page-card,
+    .coordinator-card,
+    .booking-card,
+    .venue-card,
+    .stat-box,
+    footer {
+        border: 1px solid CanvasText;
+    }
+
+    .site-header .modern-nav-links .nav-link[aria-current="page"]::after,
+    .site-header .modern-nav-links .nav-link.active::after {
+        background: Highlight;
+    }
+
+    .tab-btn.active,
+    .filter-btn.active,
+    .btn-gold,
+    .btn-primary {
+        border: 2px solid ButtonText;
+    }
+
+    :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 3px solid Highlight;
+    }
+}
