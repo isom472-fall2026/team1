@@ -915,6 +915,16 @@ html[data-theme="dark"] .roster-table thead th {
     gap: 8px;
 }
 
+#theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+html[data-theme="dark"] #theme-toggle .theme-icon-svg {
+    color: var(--ku-yellow);
+}
+
 /* Dark Mode Contrast & Surface Polish */
 html[data-theme="dark"] .muted,
 html[data-theme="dark"] .field-hint,
