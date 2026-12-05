@@ -51,12 +51,210 @@ html[data-theme="dark"] .stat-number.stat-waitlisted {
     color: #fbbf24;
 }
 
-/* Status filter tabs */
+/* Status filter tabs & University ID search bar */
 .roster-filter-bar {
     display: flex;
     flex-direction: column;
     gap: 10px;
     margin: 18px 0 14px;
+}
+
+.roster-search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.roster-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 260px;
+    max-width: 440px;
+    height: 46px;
+    padding: 0 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.roster-search-wrap:hover {
+    border-color: #b75a6c;
+}
+
+.roster-search-wrap:focus-within {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(127, 16, 35, 0.12);
+}
+
+.roster-search-icon {
+    flex-shrink: 0;
+    color: var(--navy);
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .roster-search-icon {
+    color: #e77a90;
+}
+
+#roster-search-input {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 500;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+#roster-search-input::placeholder {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+#roster-search-input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.roster-search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background: rgba(127, 16, 35, 0.1);
+    color: var(--navy);
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.roster-search-clear:hover {
+    background: var(--navy);
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .roster-search-clear {
+    background: rgba(255, 255, 255, 0.12);
+    color: #f6c4ce;
+}
+
+html[data-theme="dark"] .roster-search-clear:hover {
+    background: var(--navy);
+    color: #ffffff;
+}
+
+.btn-roster-search {
+    height: 46px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 11px;
+    background: var(--navy);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-roster-search:hover:not(:disabled) {
+    background: #640d1b;
+}
+
+.btn-roster-search:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-roster-clear {
+    height: 46px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-roster-clear:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+}
+
+html[data-theme="dark"] .btn-roster-clear:hover {
+    color: #f3c9d1;
+}
+
+.roster-search-feedback {
+    margin: 0;
+}
+
+.roster-table tbody tr.roster-row-highlighted {
+    background: rgba(214, 173, 96, 0.22);
+    box-shadow: inset 4px 0 0 var(--gold, #d6ad60);
+}
+
+html[dir="rtl"] .roster-table tbody tr.roster-row-highlighted {
+    box-shadow: inset -4px 0 0 var(--gold, #d6ad60);
+}
+
+.roster-table tbody tr.roster-row-highlighted:hover {
+    background: rgba(214, 173, 96, 0.28);
+}
+
+html[data-theme="dark"] .roster-table tbody tr.roster-row-highlighted {
+    background: rgba(214, 173, 96, 0.18);
+}
+
+html[data-theme="dark"] .roster-table tbody tr.roster-row-highlighted:hover {
+    background: rgba(214, 173, 96, 0.24);
+}
+
+.search-match-pill {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--gold, #d6ad60);
+    color: #25212b;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    vertical-align: middle;
+}
+
+.btn-checkin-highlighted {
+    background: #16794a;
+}
+
+.btn-checkin-highlighted:hover:not(:disabled) {
+    background: #115e39;
 }
 
 .roster-filter-tabs {

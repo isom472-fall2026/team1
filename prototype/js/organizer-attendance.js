@@ -17,6 +17,7 @@
     let isPastEventMode = false;
     let rosterRecords = [];
     let activeFilter = "all";
+    let highlightedBookingId = null;
     let selectedWaitlistBookingId = null;
     let editingBookingId = null;
     let toastTimeout = null;
@@ -38,6 +39,14 @@
             filterConfirmed: "Confirmed",
             filterWaitlisted: "Waitlisted",
             searchPlaceholder: "Search by attendee name or university ID...",
+            searchUniversityIdPlaceholder: "Enter student University ID...",
+            searchButton: "Search",
+            clearSearch: "Clear",
+            searchingRoster: "Searching...",
+            checkIn: "Check In",
+            searchMatchBadge: "Match",
+            errSearchEmpty: "Please enter a University ID to search.",
+            errUniversityIdNotFound: "University ID not found on event roster.",
             loadingRoster: "Loading attendee roster...",
             noAttendees: "No matching attendees.",
             noMatchingAttendees: "No matching attendees.",
@@ -95,6 +104,14 @@
             filterConfirmed: "مؤكد",
             filterWaitlisted: "قائمة الانتظار",
             searchPlaceholder: "البحث بالاسم أو الرقم الجامعي...",
+            searchUniversityIdPlaceholder: "أدخل الرقم الجامعي للطالب...",
+            searchButton: "بحث",
+            clearSearch: "مسح",
+            searchingRoster: "جارٍ البحث...",
+            checkIn: "تسجيل الحضور",
+            searchMatchBadge: "مطابق",
+            errSearchEmpty: "يرجى إدخال الرقم الجامعي للبحث.",
+            errUniversityIdNotFound: "الرقم الجامعي غير موجود في قائمة الفعالية.",
             loadingRoster: "جارٍ تحميل قائمة الحضور...",
             noAttendees: "No matching attendees.",
             noMatchingAttendees: "No matching attendees.",
@@ -189,6 +206,22 @@
         }
         el.textContent = text;
         el.className = `form-message ${type || ""}`.trim();
+        el.hidden = false;
+    }
+
+    function setSearchFeedback(keyOrText, type) {
+        const el = $("roster-search-feedback");
+        if (!el) return;
+        if (!keyOrText) {
+            el.textContent = "";
+            el.className = "form-message roster-search-feedback";
+            delete el.dataset.i18nKey;
+            el.hidden = true;
+            return;
+        }
+        el.dataset.i18nKey = keyOrText;
+        el.textContent = t(keyOrText);
+        el.className = `form-message roster-search-feedback ${type || ""}`.trim();
         el.hidden = false;
     }
 
@@ -344,6 +377,17 @@
             return true;
         });
 
+        // Pin matching searched attendee row to the top of the roster
+        if (highlightedBookingId !== null) {
+            const matchIdx = filteredRecords.findIndex(
+                r => Number(r.booking_id) === Number(highlightedBookingId)
+            );
+            if (matchIdx > 0) {
+                const [matched] = filteredRecords.splice(matchIdx, 1);
+                filteredRecords.unshift(matched);
+            }
+        }
+
         renderWaitlistPositionPanel();
 
         if (!filteredRecords.length) {
@@ -357,6 +401,8 @@
             const isWaitlisted = normStatus === "waitlisted";
             const isInvalid = normStatus === "invalid";
             const hasLog = Boolean(record.attendanceLog);
+            const isHighlighted = highlightedBookingId !== null &&
+                Number(record.booking_id) === Number(highlightedBookingId);
 
             const statusLabel = isWaitlisted
                 ? t("statusWaitlisted")
@@ -371,8 +417,12 @@
                 Number(selectedWaitlistBookingId) === Number(record.booking_id);
             const rowClasses = [
                 isWaitlisted ? "roster-row-waitlisted" : "",
-                isSelectedWaitlist ? "roster-row-selected" : ""
+                isSelectedWaitlist ? "roster-row-selected" : "",
+                isHighlighted ? "roster-row-highlighted" : ""
             ].filter(Boolean).join(" ");
+            const matchBadgeHTML = isHighlighted
+                ? `<span class="search-match-pill">${escapeHTML(t("searchMatchBadge"))}</span>`
+                : "";
 
             if (isPastEventMode) {
                 const rawCheckInTime = record.attendanceLog?.check_in_time;
@@ -422,6 +472,7 @@
                             <span class="attendee-name ${record.isNameMissing ? "name-missing" : ""}">
                                 ${escapeHTML(record.displayName)}
                             </span>
+                            ${matchBadgeHTML}
                         </td>
                         <td data-label="${escapeHTML(t("colUniversityId"))}">
                             <span class="attendee-uid">${escapeHTML(record.universityId || "—")}</span>
@@ -469,11 +520,13 @@
                     </button>
                 `;
             } else {
+                const actionLabel = isHighlighted ? t("checkIn") : t("markPresent");
+                const actionClass = isHighlighted ? "btn-mark-present btn-checkin-highlighted" : "btn-mark-present";
                 actionHTML = `
-                    <button type="button" class="btn-mark-present"
+                    <button type="button" class="${actionClass}"
                         id="mark-present-${escapeHTML(record.booking_id)}"
                         data-booking-id="${escapeHTML(record.booking_id)}">
-                        ${escapeHTML(t("markPresent"))}
+                        ${escapeHTML(actionLabel)}
                     </button>
                 `;
             }
@@ -482,11 +535,13 @@
                 <tr class="${rowClasses}"
                     data-booking-id="${escapeHTML(record.booking_id)}"
                     data-status="${escapeHTML(normStatus)}"
+                    ${isHighlighted ? 'data-highlighted="true"' : ""}
                     ${isWaitlisted ? `tabindex="0" aria-selected="${isSelectedWaitlist ? "true" : "false"}"` : ""}>
                     <td data-label="${escapeHTML(t("colName"))}">
                         <span class="attendee-name ${record.isNameMissing ? "name-missing" : ""}">
                             ${escapeHTML(record.displayName)}
                         </span>
+                        ${matchBadgeHTML}
                     </td>
                     <td data-label="${escapeHTML(t("colUniversityId"))}">
                         <span class="attendee-uid">${escapeHTML(record.universityId || "—")}</span>
@@ -904,7 +959,192 @@
         renderRoster();
     }
 
+    function escapeLikePattern(value) {
+        return String(value).replace(/[\\%_]/g, ch => `\\${ch}`);
+    }
+
+    function updateSearchClearButtons(hasInput) {
+        const clearBtn = $("roster-search-clear");
+        const resetBtn = $("roster-search-reset");
+        if (clearBtn) clearBtn.hidden = !hasInput;
+        if (resetBtn) resetBtn.hidden = !hasInput && highlightedBookingId === null;
+    }
+
+    function clearRosterSearch(shouldFocus = true) {
+        const input = $("roster-search-input");
+        if (input) input.value = "";
+        highlightedBookingId = null;
+        setSearchFeedback("", "");
+        updateSearchClearButtons(false);
+        renderRoster();
+        if (shouldFocus && input) input.focus();
+    }
+
+    async function handleSearchByUniversityId(event) {
+        if (event) event.preventDefault();
+
+        const input = $("roster-search-input");
+        const submitBtn = $("roster-search-submit");
+        const rawQuery = input ? String(input.value || "").trim() : "";
+
+        // AC 4: Reject empty or blank University ID search
+        if (!rawQuery) {
+            highlightedBookingId = null;
+            setSearchFeedback("errSearchEmpty", "error");
+            updateSearchClearButtons(Boolean(input && input.value));
+            renderRoster();
+            if (input) input.focus();
+            return;
+        }
+
+        setSearchFeedback("", "");
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = t("searchingRoster");
+        }
+
+        try {
+            // AC 2: Query public.users.university_id matching confirmed bookings for current events.event_id
+            const escapedQuery = escapeLikePattern(rawQuery);
+            const { data: matchedUsers, error: usersErr } = await client
+                .from("users")
+                .select("user_id, name, university_id")
+                .ilike("university_id", escapedQuery);
+
+            if (usersErr) throw usersErr;
+
+            const exactUsers = (matchedUsers || []).filter(
+                u => String(u.university_id || "").trim().toLowerCase() === rawQuery.toLowerCase()
+            );
+
+            if (exactUsers.length === 0) {
+                highlightedBookingId = null;
+                setSearchFeedback("errUniversityIdNotFound", "error");
+                updateSearchClearButtons(true);
+                renderRoster();
+                return;
+            }
+
+            const matchedUserIds = exactUsers.map(u => u.user_id);
+            const { data: matchedBookings, error: bookingsErr } = await client
+                .from("bookings")
+                .select(`
+                    booking_id,
+                    user_id,
+                    event_id,
+                    booking_date,
+                    status,
+                    attendance_logs (
+                        log_id,
+                        booking_id,
+                        organizer_id,
+                        attendance_status,
+                        check_in_time
+                    )
+                `)
+                .eq("event_id", currentEventId)
+                .in("user_id", matchedUserIds)
+                .neq("status", "Cancelled");
+
+            if (bookingsErr) throw bookingsErr;
+
+            const confirmedBooking = (matchedBookings || []).find(
+                b => normalizeBookingStatus(b.status) === "confirmed"
+            );
+
+            if (!confirmedBooking) {
+                highlightedBookingId = null;
+                setSearchFeedback("errUniversityIdNotFound", "error");
+                updateSearchClearButtons(true);
+                renderRoster();
+                return;
+            }
+
+            // Sync or add matched confirmed booking into rosterRecords so UI always has fresh state
+            const matchedUser = exactUsers.find(u => u.user_id === confirmedBooking.user_id) || exactUsers[0];
+            const rawName = matchedUser?.name;
+            const isNameMissing = rawName === null || rawName === undefined || String(rawName).trim() === "";
+            const displayName = isNameMissing ? t("nameUnavailable") : String(rawName).trim();
+            const rawLog = Array.isArray(confirmedBooking.attendance_logs)
+                ? confirmedBooking.attendance_logs[0] || null
+                : confirmedBooking.attendance_logs || null;
+
+            const existingIdx = rosterRecords.findIndex(
+                r => Number(r.booking_id) === Number(confirmedBooking.booking_id)
+            );
+            const updatedRecord = {
+                booking_id: confirmedBooking.booking_id,
+                user_id: confirmedBooking.user_id,
+                bookingDate: confirmedBooking.booking_date,
+                status: confirmedBooking.status,
+                displayName,
+                isNameMissing,
+                universityId: matchedUser?.university_id || rawQuery,
+                attendanceLog: rawLog,
+                waitlistPosition: null
+            };
+            if (existingIdx >= 0) {
+                rosterRecords[existingIdx] = updatedRecord;
+            } else {
+                rosterRecords.unshift(updatedRecord);
+            }
+
+            // Ensure confirmed row is visible even if Waitlisted tab was active
+            if (activeFilter === "waitlisted") {
+                activeFilter = "all";
+            }
+
+            highlightedBookingId = Number(confirmedBooking.booking_id);
+            updateSearchClearButtons(true);
+            renderRoster();
+
+            const highlightedRow = document.querySelector("tr.roster-row-highlighted");
+            if (highlightedRow && typeof highlightedRow.scrollIntoView === "function") {
+                highlightedRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        } catch (err) {
+            console.error("University ID search error:", err);
+            highlightedBookingId = null;
+            setSearchFeedback(err?.message || "unableToConnect", "error");
+            updateSearchClearButtons(true);
+            renderRoster();
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = t("searchButton");
+            }
+        }
+    }
+
     function initControls() {
+        const searchForm = $("roster-search-form");
+        const searchInput = $("roster-search-input");
+        const clearBtn = $("roster-search-clear");
+        const resetBtn = $("roster-search-reset");
+
+        if (searchForm) {
+            searchForm.addEventListener("submit", handleSearchByUniversityId);
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener("input", () => {
+                const hasVal = searchInput.value.length > 0;
+                if (!hasVal) {
+                    highlightedBookingId = null;
+                    setSearchFeedback("", "");
+                    renderRoster();
+                }
+                updateSearchClearButtons(hasVal);
+            });
+        }
+
+        if (clearBtn) {
+            clearBtn.addEventListener("click", () => clearRosterSearch(true));
+        }
+
+        if (resetBtn) {
+            resetBtn.addEventListener("click", () => clearRosterSearch(true));
+        }
         document.querySelectorAll(".filter-tab[data-status-filter]").forEach(tab => {
             tab.addEventListener("click", () => {
                 activeFilter = tab.dataset.statusFilter || "all";
@@ -979,6 +1219,14 @@
             const key = el.dataset.i18n;
             if (dict[key]) el.textContent = dict[key];
         });
+        document.querySelectorAll("main [data-i18n-placeholder]").forEach(el => {
+            const key = el.dataset.i18nPlaceholder;
+            if (dict[key]) el.placeholder = dict[key];
+        });
+        const searchFeedbackEl = $("roster-search-feedback");
+        if (searchFeedbackEl && searchFeedbackEl.dataset.i18nKey) {
+            searchFeedbackEl.textContent = t(searchFeedbackEl.dataset.i18nKey);
+        }
         if (currentEvent) {
             const headingKey = isPastEventMode ? "historyHeading" : "rosterHeading";
             const eyebrowKey = isPastEventMode ? "historyEyebrow" : "rosterEyebrow";
