@@ -103,7 +103,14 @@ const translations = {
         reportError: "Unable to generate turnout report.",
         reportEmailFetchError: "Unable to retrieve attendee emails. Turnout report download cancelled.",
         pastEventRequiredForReport: "Turnout reports can only be downloaded for past events.",
-        invalidAttendanceWarning: "Warning: {count} invalid attendance record(s) with no matching booking were excluded from the report."
+        invalidAttendanceWarning: "Warning: {count} invalid attendance record(s) with no matching booking were excluded from the report.",
+        exportConfirmedRoster: "Export Confirmed Roster",
+        exportingConfirmedRoster: "Exporting Roster...",
+        confirmedRosterDownloaded: "Confirmed attendee roster exported.",
+        confirmedRosterError: "Unable to export confirmed roster.",
+        rosterEmailFetchError: "Unable to retrieve attendee emails. Roster export cancelled.",
+        eventSelectionRequired: "Event selection is required.",
+        eventNotFound: "Event not found."
     },
     ar: {
         home: "الرئيسية",
@@ -176,7 +183,14 @@ const translations = {
         reportError: "تعذر إنشاء تقرير الحضور.",
         reportEmailFetchError: "تعذر استرجاع البريد الإلكتروني للمشاركين. تم إلغاء تحميل التقرير.",
         pastEventRequiredForReport: "يمكن تحميل تقارير الحضور للفعاليات السابقة فقط.",
-        invalidAttendanceWarning: "تحذير: تم استبعاد {count} سجل حضور غير صالح بدون حجز مطابق من التقرير."
+        invalidAttendanceWarning: "تحذير: تم استبعاد {count} سجل حضور غير صالح بدون حجز مطابق من التقرير.",
+        exportConfirmedRoster: "تصدير قائمة الحضور المؤكدين",
+        exportingConfirmedRoster: "جارٍ تصدير القائمة...",
+        confirmedRosterDownloaded: "تم تصدير قائمة الحضور المؤكدين.",
+        confirmedRosterError: "تعذر تصدير قائمة الحضور المؤكدين.",
+        rosterEmailFetchError: "تعذر استرجاع البريد الإلكتروني للمشاركين. تم إلغاء التصدير.",
+        eventSelectionRequired: "تحديد الفعالية مطلوب.",
+        eventNotFound: "الفعالية غير موجودة."
     }
 };
 
@@ -774,6 +788,186 @@ async function downloadTurnoutReport(eventId, triggerBtn) {
     }
 }
 
+/* ===================================
+   PRE-EVENT CONFIRMED ROSTER EXPORT (#85)
+=================================== */
+
+function escapeCSVCell(value) {
+    const str = String(value ?? "");
+    return `"${str.replace(/"/g, '""')}"`;
+}
+
+function triggerCSVDownload(filename, csvContent) {
+    const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function exportConfirmedRoster(eventId, triggerBtn) {
+    setMessage("");
+
+    // AC 3: Validate events.event_id is provided
+    if (eventId === undefined || eventId === null || String(eventId).trim() === "") {
+        setMessage("eventSelectionRequired", "error");
+        showToast(t("eventSelectionRequired"));
+        return null;
+    }
+
+    const parsedEventId = Number(eventId);
+    if (Number.isNaN(parsedEventId) || !Number.isInteger(parsedEventId) || parsedEventId <= 0) {
+        setMessage("eventSelectionRequired", "error");
+        showToast(t("eventSelectionRequired"));
+        return null;
+    }
+
+    if (!client) {
+        setMessage("unableToConnect", "error");
+        return null;
+    }
+
+    const originalText = triggerBtn ? triggerBtn.textContent : "";
+    if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = t("exportingConfirmedRoster");
+    }
+
+    try {
+        // AC 4: Verify event exists and is owned by the signed-in coordinator
+        const { data: targetEvent, error: eventErr } = await client
+            .from("events")
+            .select("event_id, title, event_date, start_time, end_time, capacity, coordinator_id, venue_id")
+            .eq("event_id", parsedEventId)
+            .maybeSingle();
+
+        if (eventErr) throw eventErr;
+
+        const coordId = coordinatorRecord?.coordinator_id;
+        const userId = currentUser?.id;
+        const isOwner = Boolean(
+            targetEvent &&
+            ((coordId && String(targetEvent.coordinator_id) === String(coordId)) ||
+             (userId && String(targetEvent.coordinator_id) === String(userId)))
+        );
+
+        if (!targetEvent || !isOwner) {
+            setMessage("eventNotFound", "error");
+            showToast(t("eventNotFound"));
+            return null;
+        }
+
+        // AC 2: Fetch confirmed bookings along with attendee names, university IDs, and emails
+        const [bookingsRes, usersRes, attendeesRes, emailsRes] = await Promise.all([
+            client
+                .from("bookings")
+                .select("booking_id, user_id, event_id, booking_date, status")
+                .eq("event_id", parsedEventId)
+                .eq("status", "Confirmed")
+                .order("booking_date", { ascending: true }),
+            client
+                .from("users")
+                .select("user_id, name, university_id"),
+            client
+                .from("attendee")
+                .select("user_id, attendee_type"),
+            client
+                .rpc("get_event_attendee_emails", { p_event_id: parsedEventId })
+        ]);
+
+        if (bookingsRes.error) throw bookingsRes.error;
+        if (usersRes.error) throw usersRes.error;
+        if (emailsRes.error) {
+            console.error("Failed to fetch attendee emails via RPC:", emailsRes.error);
+            setMessage("rosterEmailFetchError", "error");
+            showToast(t("rosterEmailFetchError"));
+            return null;
+        }
+
+        const confirmedBookings = (bookingsRes.data || []).filter(
+            b => Number(b.event_id) === parsedEventId && b.status === "Confirmed"
+        );
+        const usersById = new Map((usersRes.data || []).map(u => [String(u.user_id), u]));
+        const attendeeTypeById = new Map(
+            (!attendeesRes?.error && Array.isArray(attendeesRes?.data) ? attendeesRes.data : [])
+                .map(a => [String(a.user_id), a.attendee_type])
+        );
+        const emailByUserId = new Map(
+            (Array.isArray(emailsRes.data) ? emailsRes.data : [])
+                .map(row => [String(row.user_id), row.email])
+        );
+
+        const rosterRows = confirmedBookings.map((booking, index) => {
+            const userIdKey = String(booking.user_id);
+            const user = usersById.get(userIdKey) || {};
+            const attendeeType = attendeeTypeById.get(userIdKey) || "";
+
+            const rawUniId = user.university_id;
+            const hasUniId =
+                rawUniId !== null &&
+                rawUniId !== undefined &&
+                String(rawUniId).trim() !== "";
+
+            const universityIdDisplay = hasUniId
+                ? String(rawUniId).trim()
+                : (attendeeType === "Guest" ? "Guest" : "—");
+
+            const rawEmail = emailByUserId.get(userIdKey);
+            const resolvedEmail =
+                rawEmail && String(rawEmail).trim()
+                    ? String(rawEmail).trim()
+                    : "—";
+
+            return {
+                index: index + 1,
+                name: user.name && String(user.name).trim() ? String(user.name).trim() : "—",
+                universityId: universityIdDisplay,
+                email: resolvedEmail,
+                status: "Confirmed"
+            };
+        });
+
+        const header = ["#", "Attendee Name", "University ID", "Email", "Booking Status"];
+        const csvLines = [
+            header.map(escapeCSVCell).join(","),
+            ...rosterRows.map(row =>
+                [row.index, row.name, row.universityId, row.email, row.status]
+                    .map(escapeCSVCell)
+                    .join(",")
+            )
+        ];
+        const csvContent = csvLines.join("\r\n");
+
+        const safeSlug = String(targetEvent.title || "event")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "") || `event-${targetEvent.event_id}`;
+        const filename = `confirmed-roster-${safeSlug}.csv`;
+
+        triggerCSVDownload(filename, csvContent);
+        showToast(t("confirmedRosterDownloaded"));
+
+        return { filename, csvContent, rows: rosterRows };
+    } catch (err) {
+        console.error("Failed to export confirmed roster:", err);
+        setMessage("confirmedRosterError", "error");
+        showToast(t("confirmedRosterError"));
+        return null;
+    } finally {
+        if (triggerBtn) {
+            triggerBtn.disabled = false;
+            triggerBtn.textContent = originalText;
+        }
+    }
+}
+
+window.exportConfirmedRoster = exportConfirmedRoster;
+
 function updateStatsAndCounts() {
     const total = allEvents.length;
     let upcomingCount = 0;
@@ -1030,11 +1224,15 @@ function renderEvents() {
                     </span>
 
                     <div class="card-buttons">
-                        ${isPast ? `
+                        ${!isPast ? `
+                            <button type="button" class="btn btn-gold export-roster-btn" data-event-id="${escapeHTML(event.event_id)}">
+                                ${escapeHTML(t("exportConfirmedRoster"))}
+                            </button>
+                        ` : `
                             <button type="button" class="btn btn-gold export-report-btn" data-event-id="${escapeHTML(event.event_id)}">
                                 ${escapeHTML(t("downloadTurnoutReport"))}
                             </button>
-                        ` : ""}
+                        `}
                         <button type="button" class="btn btn-outline view-details-btn" data-event-id="${escapeHTML(event.event_id)}">
                             ${escapeHTML(t("viewDetails"))}
                         </button>
@@ -1046,6 +1244,14 @@ function renderEvents() {
             </article>
         `;
     }).join("");
+
+    grid.querySelectorAll(".export-roster-btn").forEach(button => {
+        button.addEventListener("click", event => {
+            event.stopPropagation();
+            const eventId = Number(button.dataset.eventId);
+            exportConfirmedRoster(eventId, button);
+        });
+    });
 
     grid.querySelectorAll(".export-report-btn").forEach(button => {
         button.addEventListener("click", event => {
@@ -1363,6 +1569,11 @@ function openEventModal(event) {
         gcalBtn.hidden = true;
     }
 
+    const exportRosterBtn = $("modal-export-roster-btn");
+    if (exportRosterBtn) {
+        exportRosterBtn.hidden = isPast;
+    }
+
     const exportBtn = $("modal-export-report-btn");
     if (exportBtn) {
         exportBtn.hidden = !isPast;
@@ -1394,6 +1605,15 @@ function initializeDialog() {
             closeEventModal();
             if (ev) {
                 startEditingEvent(ev.event_id);
+            }
+        });
+    }
+
+    const modalExportRosterBtn = $("modal-export-roster-btn");
+    if (modalExportRosterBtn) {
+        modalExportRosterBtn.addEventListener("click", () => {
+            if (currentModalEvent) {
+                exportConfirmedRoster(currentModalEvent.event_id, modalExportRosterBtn);
             }
         });
     }
