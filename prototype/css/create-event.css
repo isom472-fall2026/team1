@@ -15,7 +15,7 @@
 }
 
 html[data-theme="dark"] .create-event-card h1 {
-    color: #f3c9d1;
+    color: #93c5fd;
 }
 
 .create-event-eyebrow {
@@ -108,7 +108,7 @@ html[data-theme="dark"] .create-event-card h1 {
 .nav-links a.nav-link {
     display: inline-flex;
     align-items: center;
-    color: #f5e9ed;
+    color: #e6f2fa;
     text-decoration: none;
     padding: 10px 12px;
     border-radius: 9px;

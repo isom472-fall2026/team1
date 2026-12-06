@@ -1,7 +1,7 @@
 "use strict";
 
 /* =========================================================
-   AUK EVENTS — EVENTS PAGE
+   KU EVENTS — EVENTS PAGE
 ========================================================= */
 
 const $ = (id) => document.getElementById(id);
@@ -51,10 +51,10 @@ const translations = {
         signIn: "Sign In",
         signOut: "Sign Out",
 
-        eventsEyebrow: "AUK CAMPUS ACTIVITIES",
+        eventsEyebrow: "KU CAMPUS ACTIVITIES",
         allEventsHeading: "Discover Upcoming Events",
         allEventsSubtitle:
-            "Explore upcoming workshops, seminars, and campus activities at the American University of Kuwait.",
+            "Explore upcoming workshops, seminars, and campus activities at the Kuwait University.",
 
         upcomingEvents: "Upcoming Events",
         browseEvents: "Browse Events",
@@ -1156,7 +1156,7 @@ function getGoogleCalendarLink(event) {
 
     const params = new URLSearchParams({
         action: "TEMPLATE",
-        text: event.title || "AUK Event",
+        text: event.title || "KU Event",
         dates: `${start}/${end}`,
         details: event.description || "",
         location: getVenueName(event),

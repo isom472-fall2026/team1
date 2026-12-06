@@ -1,7 +1,7 @@
 "use strict";
 
 /* =========================================================
-   AUK EVENTS — SHARED MODERN NAVBAR CONTROLLER
+   KU EVENTS — SHARED MODERN NAVBAR CONTROLLER
 ========================================================= */
 
 (function () {

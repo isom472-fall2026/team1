@@ -410,18 +410,18 @@ function openPrintFallbackPDF(summary, checkedInAttendees) {
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeHTML(summary.title)} - Turnout Report</title>
     <style>
         body{font-family:Arial,sans-serif;color:#1f2937;margin:32px;}
-        .banner{background:#7F1023;color:#fff;padding:20px 24px;border-bottom:4px solid #D6AD60;border-radius:8px 8px 0 0;}
+        .banner{background:#002856;color:#fff;padding:20px 24px;border-bottom:4px solid #0dabe2;border-radius:8px 8px 0 0;}
         .banner h1{margin:0;font-size:20px;} .banner p{margin:4px 0 0;font-size:12px;opacity:.9;}
         .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;background:#f9fafb;border:1px solid #e5e7eb;padding:16px;margin-top:16px;border-radius:6px;font-size:13px;}
         .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0;}
-        .kpi{border:1px solid #e5e7eb;border-top:3px solid #7F1023;border-radius:6px;padding:12px;text-align:center;}
-        .kpi strong{display:block;font-size:20px;color:#7F1023;} .kpi span{font-size:11px;color:#6b7280;text-transform:uppercase;}
+        .kpi{border:1px solid #e5e7eb;border-top:3px solid #002856;border-radius:6px;padding:12px;text-align:center;}
+        .kpi strong{display:block;font-size:20px;color:#002856;} .kpi span{font-size:11px;color:#6b7280;text-transform:uppercase;}
         table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;}
-        th{background:#7F1023;color:#fff;text-align:left;padding:8px 10px;}
+        th{background:#002856;color:#fff;text-align:left;padding:8px 10px;}
         td{padding:8px 10px;border-bottom:1px solid #e5e7eb;}
         tr:nth-child(even) td{background:#f9fafb;}
     </style></head><body>
-    <div class="banner"><h1>AUK Events — Official Turnout &amp; Attendance Summary</h1><p>Generated on ${escapeHTML(summary.generatedAt)}</p></div>
+    <div class="banner"><h1>KU Events — Official Turnout &amp; Attendance Summary</h1><p>Generated on ${escapeHTML(summary.generatedAt)}</p></div>
     <div class="meta">
         <div><strong>Event Title:</strong> ${escapeHTML(summary.title)}</div>
         <div><strong>Date:</strong> ${escapeHTML(summary.date)}</div>
@@ -484,7 +484,7 @@ function generateTurnoutReportPDF(summary, checkedInAttendees, safeSlug) {
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
-    doc.text("AUK Events — Turnout & Attendance Report", margin, 14);
+    doc.text("KU Events — Turnout & Attendance Report", margin, 14);
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9.5);
@@ -605,7 +605,7 @@ function generateTurnoutReportPDF(summary, checkedInAttendees, safeSlug) {
                 doc.setFontSize(8);
                 doc.setTextColor(...mutedText);
                 doc.text(
-                    `AUK Events & Workshop Attendance System  |  Page ${pageNum}`,
+                    `KU Events & Workshop Attendance System  |  Page ${pageNum}`,
                     pageWidth / 2,
                     pageHeight - 8,
                     { align: "center" }
@@ -1555,7 +1555,7 @@ function openEventModal(event) {
         if (/^\d{8}$/.test(ymd)) {
             const params = new URLSearchParams({
                 action: "TEMPLATE",
-                text: `[AUK] ${event.title || "Event"}`,
+                text: `[KU] ${event.title || "Event"}`,
                 dates: `${ymd}T${start}00/${ymd}T${end}00`,
                 details: event.description || "",
                 location: venueInfo.displayName || ""

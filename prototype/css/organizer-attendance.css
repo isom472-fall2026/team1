@@ -1,5 +1,5 @@
 /* =========================================================
-   AUK EVENTS — ORGANIZER DOOR CHECK-IN ROSTER STYLES
+   KU EVENTS — ORGANIZER DOOR CHECK-IN ROSTER STYLES
 ========================================================= */
 
 .roster-top-bar {
@@ -32,7 +32,7 @@
 }
 
 html[data-theme="dark"] .back-link {
-    color: #f3c9d1;
+    color: #93c5fd;
 }
 
 .stat-number.stat-turnout {
@@ -82,12 +82,12 @@ html[data-theme="dark"] .stat-number.stat-waitlisted {
 }
 
 .roster-search-wrap:hover {
-    border-color: #b75a6c;
+    border-color: #3a7ca5;
 }
 
 .roster-search-wrap:focus-within {
     border-color: var(--navy);
-    box-shadow: 0 0 0 3px rgba(127, 16, 35, 0.12);
+    box-shadow: 0 0 0 3px rgba(0, 40, 86, 0.12);
 }
 
 .roster-search-icon {
@@ -97,7 +97,7 @@ html[data-theme="dark"] .stat-number.stat-waitlisted {
 }
 
 html[data-theme="dark"] .roster-search-icon {
-    color: #e77a90;
+    color: #0dabe2;
 }
 
 #roster-search-input {
@@ -138,7 +138,7 @@ html[data-theme="dark"] .roster-search-icon {
     padding: 0;
     border: none;
     border-radius: 7px;
-    background: rgba(127, 16, 35, 0.1);
+    background: rgba(0, 40, 86, 0.1);
     color: var(--navy);
     font-size: 1.15rem;
     line-height: 1;
@@ -153,7 +153,7 @@ html[data-theme="dark"] .roster-search-icon {
 
 html[data-theme="dark"] .roster-search-clear {
     background: rgba(255, 255, 255, 0.12);
-    color: #f6c4ce;
+    color: #93c5fd;
 }
 
 html[data-theme="dark"] .roster-search-clear:hover {
@@ -177,7 +177,7 @@ html[data-theme="dark"] .roster-search-clear:hover {
 }
 
 .btn-roster-search:hover:not(:disabled) {
-    background: #640d1b;
+    background: #001a3a;
 }
 
 .btn-roster-search:disabled {
@@ -206,7 +206,7 @@ html[data-theme="dark"] .roster-search-clear:hover {
 }
 
 html[data-theme="dark"] .btn-roster-clear:hover {
-    color: #f3c9d1;
+    color: #93c5fd;
 }
 
 .roster-search-feedback {
@@ -215,11 +215,11 @@ html[data-theme="dark"] .btn-roster-clear:hover {
 
 .roster-table tbody tr.roster-row-highlighted {
     background: rgba(214, 173, 96, 0.22);
-    box-shadow: inset 4px 0 0 var(--gold, #d6ad60);
+    box-shadow: inset 4px 0 0 var(--gold, #0dabe2);
 }
 
 html[dir="rtl"] .roster-table tbody tr.roster-row-highlighted {
-    box-shadow: inset -4px 0 0 var(--gold, #d6ad60);
+    box-shadow: inset -4px 0 0 var(--gold, #0dabe2);
 }
 
 .roster-table tbody tr.roster-row-highlighted:hover {
@@ -240,7 +240,7 @@ html[data-theme="dark"] .roster-table tbody tr.roster-row-highlighted:hover {
     margin-inline-start: 8px;
     padding: 2px 8px;
     border-radius: 999px;
-    background: var(--gold, #d6ad60);
+    background: var(--gold, #0dabe2);
     color: #25212b;
     font-size: 0.72rem;
     font-weight: 800;
@@ -445,7 +445,7 @@ html[data-theme="dark"] .btn-select-waitlist {
 }
 
 .roster-table tbody tr:hover {
-    background: rgba(127, 16, 35, 0.025);
+    background: rgba(0, 40, 86, 0.025);
 }
 
 .attendee-name {
@@ -521,7 +521,7 @@ html[data-theme="dark"] .booking-status-badge.status-invalid {
 }
 
 .btn-mark-present:hover:not(:disabled) {
-    background: #640d1b;
+    background: #001a3a;
 }
 
 .btn-mark-present:active:not(:disabled) {
@@ -608,7 +608,7 @@ html[data-theme="dark"] .waitlist-error-note {
 }
 
 .btn-edit-checkin:hover:not(:disabled) {
-    background: rgba(127, 16, 35, 0.08);
+    background: rgba(0, 40, 86, 0.08);
     border-color: var(--navy);
     color: var(--navy);
 }
@@ -650,7 +650,7 @@ html[data-theme="dark"] .btn-edit-checkin:hover:not(:disabled) {
 }
 
 .btn-save-checkin:hover:not(:disabled) {
-    background: #640d1b;
+    background: #001a3a;
 }
 
 .btn-save-checkin:disabled {

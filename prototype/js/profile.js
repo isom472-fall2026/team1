@@ -37,7 +37,7 @@ const translations = {
         createEvent: "+ Create Event",
         createVenue: "+ Create Venue",
         signOut: "Sign Out",
-        profileEyebrow: "AUK EVENTS",
+        profileEyebrow: "KU EVENTS",
         profileHeading: "Account Information",
         profileSubtitle:
             "Update your contact details below. University credentials and roles are read-only.",
@@ -71,7 +71,7 @@ const translations = {
         notApplicable: "Not applicable",
         roleUnavailable: "Role unavailable",
         typeUnavailable: "Attendee type unavailable",
-        memberSubtitle: "AUK Campus Community Member",
+        memberSubtitle: "KU Campus Community Member",
         signedOutSuccess: "Signed out successfully.",
         attendanceHistory: "Attendance History",
         attendanceHistorySubtitle:

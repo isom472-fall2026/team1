@@ -20,7 +20,7 @@ const translations = {
         createEvent: "+ Create Event",
         createVenue: "+ Create Venue",
         signOut: "Sign Out",
-        eyebrow: "AUK EVENTS",
+        eyebrow: "KU EVENTS",
         createVenueHeading: "Create a campus venue",
         createVenueSubtitle: "Register a new campus venue with its location and physical room capacity.",
         coordinator: "Coordinator",
