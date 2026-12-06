@@ -56,7 +56,7 @@ const translations = {
         browseDescription:
             "Find workshops and activities around campus.",
         eventsSubtitle:
-            "Explore what's happening next at AUK.",
+            "Explore what's happening next at KU.",
         viewAllEvents: "View All Events",
         showLess: "Show Fewer Events",
         stayConnected: "Stay Connected with Campus Life",
@@ -84,7 +84,7 @@ const translations = {
         notConnected: "Unable to connect to Supabase.",
         signUp: "Sign Up",
         signupTitle: "Create Your Account",
-        signupSubtitle: "Join the AUK Events community.",
+        signupSubtitle: "Join the KU Events community.",
         fullName: "Full Name",
         email: "Email Address",
         phoneNumber: "Phone Number",
@@ -98,7 +98,7 @@ const translations = {
         createAccount: "Create Account",
         signIn: "Sign In",
         signinTitle: "Sign In",
-        signinSubtitle: "Access your AUK Events account.",
+        signinSubtitle: "Access your KU Events account.",
         dontHaveAccount: "Don't have an account? Sign up",
         alreadyHaveAccount: "Already have an account? Sign in",
         signOut: "Sign Out",
@@ -151,7 +151,7 @@ const translations = {
         browseDescription:
             "اكتشف ورش العمل والأنشطة داخل الجامعة.",
         eventsSubtitle:
-            "اكتشف الفعاليات القادمة في الجامعة الأمريكية بالكويت.",
+            "اكتشف الفعاليات القادمة في جامعة الكويت.",
         viewAllEvents: "عرض جميع الفعاليات",
         showLess: "عرض فعاليات أقل",
         stayConnected: "ابقَ على تواصل مع الحياة الجامعية",
@@ -269,8 +269,7 @@ function setTheme(theme) {
 
     savePreference("auk-theme", value);
 
-    $("theme-toggle").textContent =
-        value === "dark" ? "☀️" : "🌙";
+    $("theme-toggle").innerHTML = value === "dark" ? '<svg class="theme-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' : '<svg class="theme-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 }
 
 /* ===================================
@@ -648,12 +647,6 @@ function renderEvents() {
                     ${escapeHTML(event.title)}
                 </h3>
 
-                <p class="event-description">
-                    ${escapeHTML(
-            event.description || "No description available."
-        )}
-                </p>
-
                 <div class="event-info">
 
                     <p>
@@ -662,25 +655,8 @@ function renderEvents() {
                     </p>
 
                     <p>
-                        <strong>${escapeHTML(t("timeLabel"))}:</strong>
-                        ${escapeHTML(formatTimeRange(event))}
-                    </p>
-
-                    <p>
                         <strong>${escapeHTML(t("venueLabel"))}:</strong>
                         ${escapeHTML(venueName)}
-                    </p>
-
-                    <p>
-                        <strong>${escapeHTML(t("capacityLabel"))}:</strong>
-                        ${escapeHTML((() => {
-            const total = event.capacity;
-            const reserved = reservedCountsMap.get(Number(event.event_id)) || 0;
-            if (total != null && total !== "") {
-                return `${reserved}/${total}`;
-            }
-            return "—";
-        })())}
                     </p>
 
                 </div>
@@ -783,7 +759,7 @@ function openEventModal(event) {
     if (/^\d{8}$/.test(ymd)) {
         const params = new URLSearchParams({
             action: "TEMPLATE",
-            text: `[AUK] ${event.title || "Event"}`,
+            text: `[KU] ${event.title || "Event"}`,
             dates: `${ymd}T${start}00/${ymd}T${end}00`,
             details: event.description || "",
             location: venueName

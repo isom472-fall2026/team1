@@ -3,11 +3,11 @@
 =================================== */
 
 :root {
-    --navy: #7F1023;
+    --navy: #002856;
     --navy-dark: #570B19;
     --burgundy: #A6192E;
-    --burgundy-hover: #7F1023;
-    --gold: #D6AD60;
+    --burgundy-hover: #002856;
+    --gold: #F8D81B;
 
     --bg: #F8F9FC;
     --card: #FFFFFF;
@@ -1035,7 +1035,7 @@ footer {
     padding: 11px 20px;
     border: none;
     border-radius: 10px;
-    background: #7f1023;
+    background: #002856;
     color: #ffffff;
     font-size: 14px;
     font-weight: 700;
@@ -1085,7 +1085,7 @@ footer {
 #signup-modal .modal-head h3 {
     margin: 0;
     font-size: 24px;
-    color: #7f1023;
+    color: #002856;
 }
 
 #signup-modal .modal>p {
@@ -1125,8 +1125,8 @@ footer {
 #signup-form input:focus,
 #signup-form select:focus {
     outline: none;
-    border-color: #7f1023;
-    box-shadow: 0 0 0 3px rgba(127, 16, 35, 0.12);
+    border-color: #002856;
+    box-shadow: 0 0 0 3px rgba(0, 40, 86, 0.12);
 }
 
 #signup-form input::placeholder {
@@ -1174,7 +1174,7 @@ footer {
     margin-top: 12px;
     border: none;
     border-radius: 10px;
-    background: #7f1023;
+    background: #002856;
     color: #ffffff;
     font-size: 15px;
     font-weight: 700;
@@ -1218,7 +1218,7 @@ footer {
 }
 
 [data-theme="dark"] #signup-modal .modal-head h3 {
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 [data-theme="dark"] #signup-modal .modal>p,
@@ -1323,7 +1323,7 @@ footer {
 }
 
 html[data-theme="dark"] .auth-card-head h1 {
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 .auth-card-head p {
@@ -1360,8 +1360,8 @@ html[data-theme="dark"] .auth-card-head h1 {
 
 #signin-form input:focus {
     outline: none;
-    border-color: #7f1023;
-    box-shadow: 0 0 0 3px rgba(127, 16, 35, 0.12);
+    border-color: #002856;
+    box-shadow: 0 0 0 3px rgba(0, 40, 86, 0.12);
 }
 
 .password-wrapper {
@@ -1386,8 +1386,8 @@ html[data-theme="dark"] .auth-card-head h1 {
 
 .password-wrapper input:focus {
     outline: none;
-    border-color: #7f1023;
-    box-shadow: 0 0 0 3px rgba(127, 16, 35, 0.12);
+    border-color: #002856;
+    box-shadow: 0 0 0 3px rgba(0, 40, 86, 0.12);
 }
 
 .password-toggle-btn {
@@ -1397,7 +1397,7 @@ html[data-theme="dark"] .auth-card-head h1 {
     transform: translateY(-50%);
     background: #f2f2f2;
     border: 1px solid #d5d9e0;
-    color: #7f1023;
+    color: #002856;
     font-size: 13px;
     font-weight: 600;
     padding: 5px 12px;
@@ -1447,7 +1447,7 @@ html[dir="rtl"] .password-toggle-btn {
     margin-top: 6px;
     border: none;
     border-radius: 10px;
-    background: #7f1023;
+    background: #002856;
     color: #ffffff;
     font-size: 15px;
     font-weight: 700;
@@ -1473,7 +1473,7 @@ html[dir="rtl"] .password-toggle-btn {
 }
 
 .auth-switch a {
-    color: #7f1023;
+    color: #002856;
     font-weight: 600;
     text-decoration: underline;
     margin-inline-start: 4px;
@@ -1500,14 +1500,14 @@ html[dir="rtl"] .password-toggle-btn {
 
 [data-theme="dark"] #signin-form input:focus,
 [data-theme="dark"] .password-wrapper input:focus {
-    border-color: #f3c9d1;
+    border-color: #72CCFD;
     box-shadow: 0 0 0 3px rgba(243, 201, 209, 0.15);
 }
 
 [data-theme="dark"] .password-toggle-btn {
     background: #343c4c;
     border-color: #495367;
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 [data-theme="dark"] .password-toggle-btn:hover {
@@ -1522,7 +1522,7 @@ html[dir="rtl"] .password-toggle-btn {
 }
 
 [data-theme="dark"] .auth-switch a {
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 [data-theme="dark"] .auth-switch a:hover {
@@ -1549,8 +1549,8 @@ html[dir="rtl"] .password-toggle-btn {
 
 [data-theme="dark"] .auth-signout-btn:hover {
     background: #39212c;
-    border-color: #f3c9d1;
-    color: #f3c9d1;
+    border-color: #72CCFD;
+    color: #72CCFD;
 }
 
 

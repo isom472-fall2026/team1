@@ -1,7 +1,7 @@
 "use strict";
 
 /* =========================================================
-   AUK EVENTS — EVENTS PAGE
+   KU EVENTS — EVENTS PAGE
 ========================================================= */
 
 const $ = (id) => document.getElementById(id);
@@ -51,10 +51,10 @@ const translations = {
         signIn: "Sign In",
         signOut: "Sign Out",
 
-        eventsEyebrow: "AUK CAMPUS ACTIVITIES",
+        eventsEyebrow: "KU CAMPUS ACTIVITIES",
         allEventsHeading: "Discover Upcoming Events",
         allEventsSubtitle:
-            "Explore upcoming workshops, seminars, and campus activities at the American University of Kuwait.",
+            "Explore upcoming workshops, seminars, and campus activities at the Kuwait University.",
 
         upcomingEvents: "Upcoming Events",
         browseEvents: "Browse Events",
@@ -142,10 +142,10 @@ const translations = {
         signIn: "تسجيل الدخول",
         signOut: "تسجيل الخروج",
 
-        eventsEyebrow: "فعاليات الجامعة الأمريكية في الكويت",
+        eventsEyebrow: "فعاليات جامعة الكويت",
         allEventsHeading: "اكتشف الفعاليات القادمة",
         allEventsSubtitle:
-            "استكشف ورش العمل والندوات والأنشطة القادمة في الجامعة الأمريكية في الكويت.",
+            "استكشف ورش العمل والندوات والأنشطة القادمة في جامعة الكويت.",
 
         upcomingEvents: "الفعاليات القادمة",
         browseEvents: "تصفح الفعاليات",
@@ -296,7 +296,7 @@ function setTheme(theme) {
     const button = $("theme-toggle");
 
     if (button) {
-        button.textContent = selectedTheme === "dark" ? "☀️" : "🌙";
+        button.innerHTML = selectedTheme === "dark" ? '<svg class="theme-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' : '<svg class="theme-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
         button.setAttribute(
             "aria-label",
             selectedTheme === "dark"
@@ -1043,9 +1043,6 @@ function renderEvents() {
 
     grid.innerHTML = filtered.map((event) => {
         const title = escapeHTML(event.title || t("untitledEvent"));
-        const description = escapeHTML(
-            event.description || t("noDescription")
-        );
         const type = escapeHTML(
             translateEventType(event.event_type)
         );
@@ -1071,10 +1068,6 @@ function renderEvents() {
 
                 <h3>${title}</h3>
 
-                <p class="event-description">
-                    ${description}
-                </p>
-
                 <div class="event-info">
 
                     ${eventInfo(
@@ -1084,28 +1077,9 @@ function renderEvents() {
         )}
 
                     ${eventInfo(
-            "🕒",
-            t("timeLabel"),
-            formatTimeRange(event)
-        )}
-
-                    ${eventInfo(
             "📍",
             t("venueLabel"),
             getVenueName(event)
-        )}
-
-                    ${eventInfo(
-            "👥",
-            t("capacityLabel"),
-            (() => {
-                const total = event.capacity;
-                const reserved = reservedCountsMap.get(Number(event.event_id)) || 0;
-                if (total != null && total !== "") {
-                    return `${reserved}/${total}`;
-                }
-                return "—";
-            })()
         )}
 
                 </div>
@@ -1156,7 +1130,7 @@ function getGoogleCalendarLink(event) {
 
     const params = new URLSearchParams({
         action: "TEMPLATE",
-        text: event.title || "AUK Event",
+        text: event.title || "KU Event",
         dates: `${start}/${end}`,
         details: event.description || "",
         location: getVenueName(event),

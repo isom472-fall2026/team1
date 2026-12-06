@@ -18,7 +18,7 @@
 }
 
 html[data-theme="dark"] .coordinator-header-card h1 {
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 .header-badges {
@@ -52,7 +52,7 @@ html[data-theme="dark"] .coordinator-header-card h1 {
 }
 
 html[data-theme="dark"] .stat-number {
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 .stat-number.stat-upcoming {
@@ -84,7 +84,7 @@ html[data-theme="dark"] .stat-number.stat-waitlisted {
 }
 
 html[data-theme="dark"] .stat-number.stat-capacity {
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 .stat-number.stat-past {
@@ -352,7 +352,7 @@ html[data-theme="dark"] .card-meta-item.venue-missing {
 
 .coordinator-card.editing {
     border: 2px solid var(--gold);
-    box-shadow: 0 8px 24px rgba(127, 16, 35, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 40, 86, 0.15);
 }
 
 .edit-card-header {
@@ -559,7 +559,7 @@ html[data-theme="dark"] .metric-remaining .metric-value {
 }
 
 html[data-theme="dark"] .metric-capacity .metric-value {
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 /* Empty State Message and Call to Action (AC 1) */

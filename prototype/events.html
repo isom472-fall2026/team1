@@ -5,13 +5,15 @@
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
 
-    <meta name="theme-color" content="#7F1023">
+    <meta name="theme-color" content="#002856">
 
     <meta name="description"
-        content="Browse upcoming workshops, seminars, and campus activities at the American University of Kuwait.">
+        content="Browse upcoming workshops, seminars, and campus activities at the Kuwait University.">
 
-    <title>Events | AUK Events</title>
+    <title>Events | KU Events</title>
+    <link rel="icon" type="image/png" href="images/ku-emblem.png">
 
     <!-- FAVICON -->
     <link rel="icon" type="image/png" href="../docs/images/favicon.png">
@@ -45,6 +47,7 @@
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/events.css">
+    <link rel="stylesheet" href="css/ku-brand.css">
 
     <!-- SUPABASE -->
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -71,12 +74,10 @@
             <!-- LOGO -->
             <a href="home.html" class="logo">
 
-                <span class="logo-icon" aria-hidden="true">
-                    A
-                </span>
+                <span class="logo-icon" aria-hidden="true"><img src="images/ku-emblem.png" alt="" class="logo-img"></span>
 
                 <span>
-                    AUK Events
+                    KU Events
                 </span>
 
             </a>
@@ -197,11 +198,7 @@
             <div class="modern-nav-actions">
 
                 <!-- THEME BUTTON -->
-                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
-
-                    🌙
-
-                </button>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme"><svg class="theme-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
 
 
                 <!-- LANGUAGE BUTTON -->
@@ -240,9 +237,7 @@
                     <button type="button" class="nav-dropdown-toggle user-menu-toggle" aria-expanded="false"
                         aria-controls="user-dropdown">
 
-                        <span aria-hidden="true">
-                            👤
-                        </span>
+                        <span class="user-avatar-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
 
                         <span data-i18n="account">
                             Account
@@ -312,7 +307,7 @@
 
                 <span class="eyebrow" data-i18n="eventsEyebrow">
 
-                    AUK CAMPUS ACTIVITIES
+                    KU CAMPUS ACTIVITIES
 
                 </span>
 
@@ -328,7 +323,7 @@
 
                     Explore upcoming workshops, seminars,
                     and campus activities at the
-                    American University of Kuwait.
+                    Kuwait University.
 
                 </p>
 
@@ -763,7 +758,7 @@
 
             © <span id="current-year"></span>
 
-            AUK Events &amp; Workshop Attendance System
+            KU Events &amp; Workshop Attendance System
 
         </p>
 

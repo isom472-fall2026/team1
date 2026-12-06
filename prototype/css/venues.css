@@ -38,7 +38,7 @@
 
 .venue-search-wrap:focus-within {
     border-color: var(--navy);
-    box-shadow: 0 0 0 4px rgba(127, 16, 35, 0.1);
+    box-shadow: 0 0 0 4px rgba(0, 40, 86, 0.1);
 }
 
 .venue-search-icon {
@@ -110,7 +110,7 @@ html[data-theme="dark"] .venue-search-clear {
 }
 
 html[data-theme="dark"] .venue-search-clear:hover {
-    background: #7F1023;
+    background: #002856;
     color: #ffffff;
 }
 
@@ -273,7 +273,7 @@ html[data-theme="dark"] .capacity-validation-msg {
 }
 
 html[data-theme="dark"] .venue-name {
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 .venue-card-body {
@@ -328,7 +328,7 @@ html[data-theme="dark"] .detail-value.capacity-invalid {
 }
 
 html[data-theme="dark"] .detail-value.capacity-valid {
-    color: #f3c9d1;
+    color: #72CCFD;
 }
 
 /* Empty State / Loading State */
@@ -367,7 +367,7 @@ html[data-theme="dark"] .detail-value.capacity-valid {
 }
 
 .create-venue-cta:hover {
-    background: #640d1b;
+    background: #001C3D;
 }
 
 .loading-state {
@@ -430,7 +430,7 @@ html[data-theme="dark"] .delete-venue-btn:hover:not(:disabled) {
 
 .venue-card.editing {
     border: 2px solid var(--gold);
-    box-shadow: 0 8px 24px rgba(127, 16, 35, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 40, 86, 0.15);
 }
 
 /* Banner / Form message styling */

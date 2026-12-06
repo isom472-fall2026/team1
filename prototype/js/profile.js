@@ -37,7 +37,7 @@ const translations = {
         createEvent: "+ Create Event",
         createVenue: "+ Create Venue",
         signOut: "Sign Out",
-        profileEyebrow: "AUK EVENTS",
+        profileEyebrow: "KU EVENTS",
         profileHeading: "Account Information",
         profileSubtitle:
             "Update your contact details below. University credentials and roles are read-only.",
@@ -71,7 +71,7 @@ const translations = {
         notApplicable: "Not applicable",
         roleUnavailable: "Role unavailable",
         typeUnavailable: "Attendee type unavailable",
-        memberSubtitle: "AUK Campus Community Member",
+        memberSubtitle: "KU Campus Community Member",
         signedOutSuccess: "Signed out successfully.",
         attendanceHistory: "Attendance History",
         attendanceHistorySubtitle:
@@ -127,7 +127,7 @@ const translations = {
         notApplicable: "غير منطبق",
         roleUnavailable: "الدور غير متوفر",
         typeUnavailable: "نوع المشارك غير متوفر",
-        memberSubtitle: "عضو مجتمع الجامعة الأمريكية بالكويت",
+        memberSubtitle: "عضو مجتمع جامعة الكويت",
         signedOutSuccess: "تم تسجيل الخروج بنجاح.",
         attendanceHistory: "سجل الحضور",
         attendanceHistorySubtitle:
@@ -178,7 +178,7 @@ function setTheme(theme) {
 
     const toggle = $("theme-toggle");
     if (toggle) {
-        toggle.textContent = value === "dark" ? "☀️" : "🌙";
+        toggle.innerHTML = value === "dark" ? '<svg class="theme-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' : '<svg class="theme-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
     }
 }
 

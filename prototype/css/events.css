@@ -1,6 +1,6 @@
 /* =========================================================
-   AUK EVENTS — EVENTS PAGE
-   American University of Kuwait
+   KU EVENTS — EVENTS PAGE
+   Kuwait University
    Clean, Responsive, Light & Dark Mode
 ========================================================= */
 
@@ -9,7 +9,7 @@
 ========================================================= */
 
 :root {
-    --events-maroon: #7f1023;
+    --events-maroon: #002856;
     --events-maroon-dark: #590b19;
     --events-maroon-hover: #a21a36;
     --events-gold: #d9b565;
@@ -164,7 +164,7 @@ html[data-theme="dark"] {
 
 .event-search:focus-within {
     border-color: var(--events-maroon);
-    box-shadow: 0 0 0 4px rgba(127, 16, 35, 0.1);
+    box-shadow: 0 0 0 4px rgba(0, 40, 86, 0.1);
 }
 
 /* SEARCH ICON */
@@ -302,11 +302,11 @@ html[data-theme="dark"] {
 .dropdown-trigger:hover,
 .custom-dropdown.open .dropdown-trigger {
     border-color: var(--events-maroon);
-    box-shadow: 0 0 0 3px rgba(127, 16, 35, 0.08);
+    box-shadow: 0 0 0 3px rgba(0, 40, 86, 0.08);
 }
 
 .dropdown-trigger:focus-visible {
-    outline: 3px solid rgba(127, 16, 35, 0.25);
+    outline: 3px solid rgba(0, 40, 86, 0.25);
     outline-offset: 2px;
 }
 
@@ -488,7 +488,7 @@ html[data-theme="dark"] {
 
     border-radius: 30px;
 
-    background: rgba(127, 16, 35, 0.1);
+    background: rgba(0, 40, 86, 0.1);
     color: var(--events-maroon);
 
     font-size: 12px;
@@ -780,29 +780,29 @@ html[data-theme="dark"] .events-page-card .event-type {
 html[data-theme="dark"] .event-search-icon,
 html[data-theme="dark"] .dropdown-icon,
 html[data-theme="dark"] .dropdown-arrow {
-    color: #e77a90;
+    color: #72CCFD;
 }
 
 html[data-theme="dark"] .event-search-clear {
-    background: #49323a;
-    color: #f6c4ce;
+    background: #133154;
+    color: #B6CCE4;
 }
 
 html[data-theme="dark"] .dropdown-option:hover,
 html[data-theme="dark"] .dropdown-option:focus-visible {
-    background: #49323a;
+    background: #133154;
     color: #ffffff;
 }
 
 html[data-theme="dark"] .dropdown-option.active {
-    background: #a52b45;
+    background: #0979A0;
     color: #ffffff;
 }
 
 html[data-theme="dark"] #events-error {
-    background: #3b2028;
-    color: #ffbdc7;
-    border-color: #75404c;
+    background: rgba(239, 68, 68, 0.14);
+    color: #fecaca;
+    border-color: rgba(239, 68, 68, 0.35);
 }
 
 /* =========================================================
@@ -1062,7 +1062,7 @@ html[data-theme="dark"] .modal-reservation-banner.banner-error {
 
 /* =========================================================
    20. PHASE 5 — COMPACT DATE RANGE FILTER
-   Uses existing AUK Events maroon/gold theme variables
+   Uses existing KU Events maroon/gold theme variables
 ========================================================= */
 
 .date-filter {
