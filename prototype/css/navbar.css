@@ -1,12 +1,12 @@
 /* =========================================================
-   AUK EVENTS — SHARED MODERN NAVIGATION STYLES
+   KU EVENTS — SHARED MODERN NAVIGATION STYLES
    Compatible with all pages and theme/i18n systems
 ========================================================= */
 
 :root {
-    --navbar-maroon: #7f1023;
-    --navbar-maroon-dark: #590b19;
-    --navbar-gold: #d9b565;
+    --navbar-maroon: #002856;
+    --navbar-maroon-dark: #001a3a;
+    --navbar-gold: #0dabe2;
     --navbar-radius: 16px;
     --navbar-shadow: 0 8px 26px rgba(0, 0, 0, 0.07);
     --navbar-surface: #ffffff;
@@ -204,7 +204,7 @@ html[data-theme="dark"] {
 }
 
 .site-header .nav-signup-btn:hover {
-    background: #e6c77f;
+    background: #33beed;
 }
 
 /* =========================================================

@@ -3,32 +3,32 @@
 =================================== */
 
 :root {
-    --navy: #7F1023;
-    --navy-dark: #570B19;
-    --burgundy: #A6192E;
-    --burgundy-hover: #7F1023;
-    --gold: #D6AD60;
+    --navy: #002856;
+    --navy-dark: #001a3a;
+    --burgundy: #003c7e;
+    --burgundy-hover: #002856;
+    --gold: #0dabe2;
 
     --bg: #F8F9FC;
     --card: #FFFFFF;
     --text: #25212B;
     --muted: #706A73;
-    --border: #E9DDE1;
-    --soft: #FBECEF;
+    --border: #dbe4ee;
+    --soft: #e6f2fa;
 
-    --shadow: 0 8px 25px rgba(100, 15, 35, 0.08);
+    --shadow: 0 8px 25px rgba(0, 40, 86, 0.08);
     --radius: 18px;
 }
 
 html[data-theme="dark"] {
     color-scheme: dark;
 
-    --bg: #180E13;
-    --card: #27171F;
-    --text: #FFF5F7;
-    --muted: #C9ADB8;
-    --border: #50303C;
-    --soft: #39212C;
+    --bg: #0b1522;
+    --card: #122136;
+    --text: #f0f6fc;
+    --muted: #9cb3cc;
+    --border: #243b5c;
+    --soft: #192d47;
 
     --shadow: 0 8px 25px rgba(0, 0, 0, .25);
 }
@@ -160,7 +160,7 @@ nav {
 .nav-links a.nav-link {
     border: none;
     background: transparent;
-    color: #f5e9ed;
+    color: #e6f2fa;
 
     padding: 10px 12px;
     border-radius: 9px;
@@ -201,7 +201,7 @@ nav {
 }
 
 .create-event-btn:hover {
-    background: #e8c782;
+    background: #33beed;
     transform: translateY(-1px);
     color: var(--navy-dark);
 }
@@ -307,9 +307,9 @@ main {
     box-shadow: var(--shadow);
 
     background: linear-gradient(125deg,
-            #570B19 0%,
-            #A6192E 60%,
-            #C52C42 100%);
+            #001a3a 0%,
+            #003c7e 60%,
+            #0dabe2 100%);
 
     color: white;
 }
@@ -322,7 +322,7 @@ main {
 .eyebrow {
     display: block;
 
-    color: #e8c47d;
+    color: #0dabe2;
 
     font-size: .8rem;
     font-weight: 800;
@@ -338,7 +338,7 @@ main {
 }
 
 .hero p {
-    color: #f6e5ea;
+    color: #e2e8f0;
     max-width: 600px;
     line-height: 1.8;
 }
@@ -366,7 +366,7 @@ main {
     border-radius: 36px;
 
     background: rgba(255, 255, 255, .07);
-    color: #e8c47d;
+    color: #0dabe2;
 
     font-size: 7rem;
     font-weight: 900;
@@ -409,7 +409,7 @@ main {
 }
 
 .btn-gold:hover {
-    background: #e8c782;
+    background: #33beed;
 }
 
 .btn-outline {
@@ -765,7 +765,7 @@ footer {
     padding: 28px 20px;
 
     background: var(--navy-dark);
-    color: #f5e9ed;
+    color: #e6f2fa;
 
     text-align: center;
 }
@@ -914,7 +914,7 @@ footer {
 }
 
 .auth-btn:hover {
-    background: #e8c782;
+    background: #33beed;
 }
 
 /* =====================================
@@ -1035,7 +1035,7 @@ footer {
     padding: 11px 20px;
     border: none;
     border-radius: 10px;
-    background: #7f1023;
+    background: #002856;
     color: #ffffff;
     font-size: 14px;
     font-weight: 700;
@@ -1044,7 +1044,7 @@ footer {
 }
 
 .auth-btn:hover {
-    background: #a31b36;
+    background: #003c7e;
     transform: translateY(-1px);
 }
 
@@ -1085,7 +1085,7 @@ footer {
 #signup-modal .modal-head h3 {
     margin: 0;
     font-size: 24px;
-    color: #7f1023;
+    color: #002856;
 }
 
 #signup-modal .modal>p {
@@ -1125,8 +1125,8 @@ footer {
 #signup-form input:focus,
 #signup-form select:focus {
     outline: none;
-    border-color: #7f1023;
-    box-shadow: 0 0 0 3px rgba(127, 16, 35, 0.12);
+    border-color: #002856;
+    box-shadow: 0 0 0 3px rgba(0, 40, 86, 0.12);
 }
 
 #signup-form input::placeholder {
@@ -1174,7 +1174,7 @@ footer {
     margin-top: 12px;
     border: none;
     border-radius: 10px;
-    background: #7f1023;
+    background: #002856;
     color: #ffffff;
     font-size: 15px;
     font-weight: 700;
@@ -1183,7 +1183,7 @@ footer {
 }
 
 #signup-submit:hover {
-    background: #a31b36;
+    background: #003c7e;
 }
 
 #signup-submit:disabled {
@@ -1218,7 +1218,7 @@ footer {
 }
 
 [data-theme="dark"] #signup-modal .modal-head h3 {
-    color: #f3c9d1;
+    color: #93c5fd;
 }
 
 [data-theme="dark"] #signup-modal .modal>p,
@@ -1323,7 +1323,7 @@ footer {
 }
 
 html[data-theme="dark"] .auth-card-head h1 {
-    color: #f3c9d1;
+    color: #93c5fd;
 }
 
 .auth-card-head p {
@@ -1360,8 +1360,8 @@ html[data-theme="dark"] .auth-card-head h1 {
 
 #signin-form input:focus {
     outline: none;
-    border-color: #7f1023;
-    box-shadow: 0 0 0 3px rgba(127, 16, 35, 0.12);
+    border-color: #002856;
+    box-shadow: 0 0 0 3px rgba(0, 40, 86, 0.12);
 }
 
 .password-wrapper {
@@ -1386,8 +1386,8 @@ html[data-theme="dark"] .auth-card-head h1 {
 
 .password-wrapper input:focus {
     outline: none;
-    border-color: #7f1023;
-    box-shadow: 0 0 0 3px rgba(127, 16, 35, 0.12);
+    border-color: #002856;
+    box-shadow: 0 0 0 3px rgba(0, 40, 86, 0.12);
 }
 
 .password-toggle-btn {
@@ -1397,7 +1397,7 @@ html[data-theme="dark"] .auth-card-head h1 {
     transform: translateY(-50%);
     background: #f2f2f2;
     border: 1px solid #d5d9e0;
-    color: #7f1023;
+    color: #002856;
     font-size: 13px;
     font-weight: 600;
     padding: 5px 12px;
@@ -1408,7 +1408,7 @@ html[data-theme="dark"] .auth-card-head h1 {
 
 .password-toggle-btn:hover {
     background: #e5e5e5;
-    color: #570b19;
+    color: #001a3a;
 }
 
 html[dir="rtl"] .password-wrapper input {
@@ -1447,7 +1447,7 @@ html[dir="rtl"] .password-toggle-btn {
     margin-top: 6px;
     border: none;
     border-radius: 10px;
-    background: #7f1023;
+    background: #002856;
     color: #ffffff;
     font-size: 15px;
     font-weight: 700;
@@ -1456,7 +1456,7 @@ html[dir="rtl"] .password-toggle-btn {
 }
 
 .auth-submit-btn:hover {
-    background: #a31b36;
+    background: #003c7e;
 }
 
 .auth-submit-btn:disabled {
@@ -1473,7 +1473,7 @@ html[dir="rtl"] .password-toggle-btn {
 }
 
 .auth-switch a {
-    color: #7f1023;
+    color: #002856;
     font-weight: 600;
     text-decoration: underline;
     margin-inline-start: 4px;
@@ -1481,7 +1481,7 @@ html[dir="rtl"] .password-toggle-btn {
 }
 
 .auth-switch a:hover {
-    color: #a31b36;
+    color: #003c7e;
 }
 
 /* DARK MODE FOR AUTH CARD */
@@ -1500,14 +1500,14 @@ html[dir="rtl"] .password-toggle-btn {
 
 [data-theme="dark"] #signin-form input:focus,
 [data-theme="dark"] .password-wrapper input:focus {
-    border-color: #f3c9d1;
+    border-color: #93c5fd;
     box-shadow: 0 0 0 3px rgba(243, 201, 209, 0.15);
 }
 
 [data-theme="dark"] .password-toggle-btn {
     background: #343c4c;
     border-color: #495367;
-    color: #f3c9d1;
+    color: #93c5fd;
 }
 
 [data-theme="dark"] .password-toggle-btn:hover {
@@ -1522,7 +1522,7 @@ html[dir="rtl"] .password-toggle-btn {
 }
 
 [data-theme="dark"] .auth-switch a {
-    color: #f3c9d1;
+    color: #93c5fd;
 }
 
 [data-theme="dark"] .auth-switch a:hover {
@@ -1543,14 +1543,14 @@ html[dir="rtl"] .password-toggle-btn {
 }
 
 [data-theme="dark"] .auth-signout-btn {
-    border-color: #50303c;
+    border-color: #243b5c;
     color: #f5f5f5;
 }
 
 [data-theme="dark"] .auth-signout-btn:hover {
-    background: #39212c;
-    border-color: #f3c9d1;
-    color: #f3c9d1;
+    background: #192d47;
+    border-color: #93c5fd;
+    color: #93c5fd;
 }
 
 

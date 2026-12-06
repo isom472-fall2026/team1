@@ -1,7 +1,7 @@
 "use strict";
 
 /* =========================================================
-   AUK EVENTS — MY BOOKINGS PAGE CONTROLLER
+   KU EVENTS — MY BOOKINGS PAGE CONTROLLER
 ========================================================= */
 
 const $ = (id) => document.getElementById(id);

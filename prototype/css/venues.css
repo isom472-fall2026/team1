@@ -33,12 +33,12 @@
 }
 
 .venue-search-wrap:hover {
-    border-color: #b75a6c;
+    border-color: #3a7ca5;
 }
 
 .venue-search-wrap:focus-within {
     border-color: var(--navy);
-    box-shadow: 0 0 0 4px rgba(127, 16, 35, 0.1);
+    box-shadow: 0 0 0 4px rgba(0, 40, 86, 0.1);
 }
 
 .venue-search-icon {
@@ -48,7 +48,7 @@
 }
 
 html[data-theme="dark"] .venue-search-icon {
-    color: #e77a90;
+    color: #0dabe2;
 }
 
 #venue-search {
@@ -91,7 +91,7 @@ html[data-theme="dark"] .venue-search-icon {
     padding: 0;
     border: none;
     border-radius: 8px;
-    background: #f8e9ed;
+    background: #e6f2fa;
     color: var(--navy);
     font-size: 22px;
     line-height: 1;
@@ -105,12 +105,12 @@ html[data-theme="dark"] .venue-search-icon {
 }
 
 html[data-theme="dark"] .venue-search-clear {
-    background: #49323a;
-    color: #f6c4ce;
+    background: #1e334d;
+    color: #93c5fd;
 }
 
 html[data-theme="dark"] .venue-search-clear:hover {
-    background: #7F1023;
+    background: #002856;
     color: #ffffff;
 }
 
@@ -155,7 +155,7 @@ html[data-theme="dark"] .venue-search-clear:hover {
 }
 
 html[data-theme="dark"] .venue-capacity-icon {
-    color: #e77a90;
+    color: #0dabe2;
 }
 
 #min-capacity {
@@ -255,7 +255,7 @@ html[data-theme="dark"] .capacity-validation-msg {
 
 .venue-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(100, 15, 35, 0.12);
+    box-shadow: 0 12px 30px rgba(0, 40, 86, 0.12);
 }
 
 .venue-card-header {
@@ -273,7 +273,7 @@ html[data-theme="dark"] .capacity-validation-msg {
 }
 
 html[data-theme="dark"] .venue-name {
-    color: #f3c9d1;
+    color: #93c5fd;
 }
 
 .venue-card-body {
@@ -328,7 +328,7 @@ html[data-theme="dark"] .detail-value.capacity-invalid {
 }
 
 html[data-theme="dark"] .detail-value.capacity-valid {
-    color: #f3c9d1;
+    color: #93c5fd;
 }
 
 /* Empty State / Loading State */
@@ -367,7 +367,7 @@ html[data-theme="dark"] .detail-value.capacity-valid {
 }
 
 .create-venue-cta:hover {
-    background: #640d1b;
+    background: #001a3a;
 }
 
 .loading-state {
@@ -430,7 +430,7 @@ html[data-theme="dark"] .delete-venue-btn:hover:not(:disabled) {
 
 .venue-card.editing {
     border: 2px solid var(--gold);
-    box-shadow: 0 8px 24px rgba(127, 16, 35, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 40, 86, 0.15);
 }
 
 /* Banner / Form message styling */
