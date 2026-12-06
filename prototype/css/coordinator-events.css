@@ -344,6 +344,8 @@ html[data-theme="dark"] .card-meta-item.venue-missing {
 
 .card-buttons {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 8px;
     align-items: center;
 }

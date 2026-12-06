@@ -199,8 +199,43 @@
                     </div>
                 </div>
 
-                <!-- STATUS FILTER TABS -->
+                <!-- ROSTER UNIVERSITY ID SEARCH & STATUS FILTER BAR -->
                 <div class="roster-filter-bar">
+                    <form class="roster-search-form" id="roster-search-form" novalidate>
+                        <div class="roster-search-wrap">
+                            <svg class="roster-search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+
+                            <input type="search" id="roster-search-input" name="university_id"
+                                placeholder="Enter student University ID..."
+                                data-i18n-placeholder="searchUniversityIdPlaceholder"
+                                aria-label="Search roster by University ID"
+                                aria-describedby="roster-search-feedback" autocomplete="off">
+
+                            <button type="button" class="roster-search-clear" id="roster-search-clear"
+                                aria-label="Clear University ID search" hidden>
+                                &times;
+                            </button>
+                        </div>
+
+                        <button type="submit" class="btn-roster-search" id="roster-search-submit"
+                            data-i18n="searchButton">
+                            Search
+                        </button>
+
+                        <button type="button" class="btn-roster-clear" id="roster-search-reset"
+                            data-i18n="clearSearch" hidden>
+                            Clear
+                        </button>
+                    </form>
+
+                    <p id="roster-search-feedback" class="form-message roster-search-feedback" role="alert"
+                        aria-live="polite" hidden></p>
+
                     <div class="roster-filter-tabs" role="tablist" aria-label="Filter attendees by booking status">
                         <button type="button" class="filter-tab active" id="filter-tab-all" role="tab"
                             aria-selected="true" data-status-filter="all">
