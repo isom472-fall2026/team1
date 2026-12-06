@@ -309,7 +309,7 @@ main {
     background: linear-gradient(125deg,
             #001a3a 0%,
             #003c7e 60%,
-            #C52C42 100%);
+            #0dabe2 100%);
 
     color: white;
 }
@@ -322,7 +322,7 @@ main {
 .eyebrow {
     display: block;
 
-    color: #e8c47d;
+    color: #0dabe2;
 
     font-size: .8rem;
     font-weight: 800;
@@ -338,7 +338,7 @@ main {
 }
 
 .hero p {
-    color: #f6e5ea;
+    color: #e2e8f0;
     max-width: 600px;
     line-height: 1.8;
 }
@@ -366,7 +366,7 @@ main {
     border-radius: 36px;
 
     background: rgba(255, 255, 255, .07);
-    color: #e8c47d;
+    color: #0dabe2;
 
     font-size: 7rem;
     font-weight: 900;

@@ -468,8 +468,8 @@ function generateTurnoutReportPDF(summary, checkedInAttendees, safeSlug) {
     const margin = 14;
     const contentWidth = pageWidth - margin * 2;
 
-    const maroon = [127, 16, 35];
-    const gold = [214, 173, 96];
+    const maroon = [0, 40, 86];
+    const gold = [13, 171, 226];
     const darkText = [31, 41, 55];
     const mutedText = [107, 114, 128];
     const softBg = [249, 250, 251];
