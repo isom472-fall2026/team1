@@ -145,7 +145,7 @@ the story ID, the title, who built it, and what happened to it.
 |---|---|---|---|
 |#14| Live Door Check-In Interface | Sayed | done|
 |#19| Coordinator Turnout Report Export | Ismail | done|
-|#20| Organizer Roster Filtering and Search | Sulieman | done|
+|#20| Organizer Roster Filtering | Sulieman | done|
 |#24| Attendee Views Booking Status  | Mustafa | closed as not planned|
 |#62| Organizer view Event Attendance History | Sayed | done|
 |#79| Door Organizer Searches Roster by University ID | Ayoub | done|
