@@ -428,6 +428,7 @@ html[data-theme="dark"] .btn-select-waitlist {
     padding: 14px 16px;
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
+    text-align: start;
 }
 
 .roster-table thead th {
@@ -588,7 +589,7 @@ html[data-theme="dark"] .waitlist-error-note {
 .checkin-time-cell {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 10px;
     flex-wrap: wrap;
 }
