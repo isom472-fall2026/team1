@@ -159,7 +159,7 @@ the backlog, merged through reviews, with the board matching the repository, the
 current, and a tag.
 
 ### Phase 6 — the final sprint and the demo
-Sprint due Wed 9 Dec, demos Mon 14 and Wed 16 Dec. No new stories are added after that
+Sprint due Wed 10 Dec, demos Mon 14 and Wed 16 Dec. No new stories are added after that
 date. You ship what you have and you demonstrate it. The questions at the demo are asked
 of you individually.
 

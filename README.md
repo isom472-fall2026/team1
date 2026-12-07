@@ -58,7 +58,7 @@ cuts the tag.
 | 3 — sprint 1 | Esmael Mahmud | Wed 21 Oct |
 | 4 — sprint 2 | Ayoub Mohammed | Mon 9 Nov |
 | 5 — sprint 3 | Mustafa Dashti | Mon 23 Nov |
-| 6 — final sprint | Seyed Esmaeili | Wed 9 Dec |
+| 6 — final sprint | Seyed Esmaeili | Wed 10 Dec |
 
 ## What is in this repository
 
