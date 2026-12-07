@@ -34,7 +34,7 @@ attendance.
 | Ayoub | #79, #85 |
 | Mustafa | #72, #141 |
 | Sulieman | #20, #71 |
-| Sayed | #14, #62 |
+| Sayed | #14, #62, #155(bug) |
 
 ## Links to the stories
 
