@@ -21,7 +21,7 @@ the story ID, the title, who built it, and what happened to it.
 | #16 | Coordinator Can View All Events | Ismail | moved to phase 3|
 | #18 | Attendee Reservation Cancellation | Ayoub | moved to phase 3|
 | #19 | Coordinator Turnout Report Export | Ayoub | moved to phase 3|
-| #20 | Coordinator Roster Filtering and Search | Sulieman | moved to phase 3|
+| #20 | Organizer Roster Filtering and Search | Sulieman | moved to phase 3|
 | #21 | Door Organizer Walk-in Warning Alert | Sulieman | moved to phase 3| 
 | #23 | Automatic Waitlist Promotion | Mustafa | moved to phase 3| 
 | #24 | Attendee Views Booking Status  | Mustafa | moved to phase 3| 
@@ -46,7 +46,7 @@ the story ID, the title, who built it, and what happened to it.
 |#14| Live Door Check-In Interface | Sayed | moved to phase 4|
 |#18| Attendee Reservation Cancellation| Ayoub | moved to phase 4|
 |#19| Coordinator Turnout Report Export | Ayoub |Moved to phase 4 |
-|#20| Coordinator Roster Filtering and Search | Sulieman |Moved to phase 4 |
+|#20| Organizer Roster Filtering and Search | Sulieman |Moved to phase 4 |
 |#21| Door Organizer Walk-in Warning Alert | Sulieman |Moved to phase 4 |
 |#23| Automatic Waitlist Promotion | Mustafa |Moved to phase 4 |
 |#24| Attendee Views Booking Status  | Mustafa |Moved to phase 4 |
@@ -92,7 +92,7 @@ the story ID, the title, who built it, and what happened to it.
 |#13| Capacity-Capped Seat Reservation| Sayed |Moved to phase 5|
 |#14| Live Door Check-In Interface | Sayed | Moved to phase 6|
 |#19| Coordinator Turnout Report Export | Ayoub |Moved to phase 6|
-|#20| Coordinator Roster Filtering and Search | Sulieman |Moved to phase 6|
+|#20| Organizer Roster Filtering and Search | Sulieman |Moved to phase 6|
 |#21| Door Organizer Walk-in Warning Alert | Sulieman |Moved to phase 6|
 |#23| Automatic Waitlist Promotion | Mustafa | Moved to phase 5|
 |#24| Attendee Views Booking Status  | Mustafa |Moved to phase 5|
@@ -128,7 +128,7 @@ the story ID, the title, who built it, and what happened to it.
 |#13| Capacity-Capped Seat Reservation| Sulieman | done|
 |#14| Live Door Check-In Interface | Sayed | Moved to phase 6|
 |#19| Coordinator Turnout Report Export | Ayoub |Moved to phase 6|
-|#20| Coordinator Roster Filtering and Search | Sulieman |Moved to phase 6|
+|#20| Organizer Roster Filtering and Search | Sulieman |Moved to phase 6|
 |#21| Door Organizer Walk-in Warning Alert | Sulieman |closed for being a deplicate|
 |#24| Attendee Views Booking Status  | Mustafa |Moved to phase 6|
 |#62| Organizer view Event Attendance History | Ismail | Moved to phase 6|
@@ -139,8 +139,19 @@ the story ID, the title, who built it, and what happened to it.
 |#85| Coordinator Exports Pre-Event Confirmed Attendee Roster | Ayoub | Moved to phase 6|
 |#127| Organizer Assigned Events Schedule | Ismail | Moved to phase 6 |
 
-## Phase 6 — saved 9 December
+## Phase 6 — saved 10 December
 
 | Story | Title | Who | State at the tag |
 |---|---|---|---|
-|  |  |  |  |
+|#14| Live Door Check-In Interface | Sayed | done|
+|#19| Coordinator Turnout Report Export | Ismail | done|
+|#20| Organizer Roster Filtering and Search | Sulieman | done|
+|#24| Attendee Views Booking Status  | Mustafa | closed as not planned|
+|#62| Organizer view Event Attendance History | Sayed | done|
+|#79| Door Organizer Searches Roster by University ID | Ayoub | done|
+|#71| Coordinator prevent Venue Scheduling Conflicts| Sulieman | done|
+|#72| Organizer update Attendance Status| Mustafa | done|
+|#84| Attendee Updates Attendee Classification Type | Ayoub| close as not planned|
+|#85| Coordinator Exports Pre-Event Confirmed Attendee Roster | Ayoub | done|
+|#127| Organizer Assigned Events Schedule | Ismail | done|
+|#141| Organizer filters assigned events| Mustafa | done|
