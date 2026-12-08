@@ -1,6 +1,6 @@
 # KU Events pilot — numbers sheet
 
-Planning estimate for a 4–6 month AUK pilot with QR check-in, real events, and
+Planning estimate for a 4–6 month KU pilot with QR check-in, real events, and
 student feedback. These are estimates, not measured results or a vendor quote.
 
 | Measure | Estimate | Source and calculation |
