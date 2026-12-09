@@ -233,11 +233,6 @@ nav {
     background: rgba(255, 255, 255, .22);
 }
 
-#menu-toggle {
-    display: none;
-    margin-inline-start: auto;
-}
-
 /* ===================================
    MAIN CONTENT
 =================================== */
