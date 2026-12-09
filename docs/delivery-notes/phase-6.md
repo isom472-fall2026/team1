@@ -64,9 +64,9 @@ attendance.
 | Database schema and RLS policies | ☑ | [db/schema.sql](https://github.com/isom472-fall2026/team1/blob/main/db/schema.sql) |
 | Phase 6 backlog | ☑ | [docs/backlog.md](https://github.com/isom472-fall2026/team1/blob/main/docs/backlog.md) |
 | Team contributions | ☑ | See **Who did what** above |
-| FinOps ledger | ☐ | [docs/finops-ledger.md](https://github.com/isom472-fall2026/team1/blob/main/docs/finops-ledger.md) |
+| FinOps ledger | ☑ | [docs/finops-ledger.md](https://github.com/isom472-fall2026/team1/blob/main/docs/finops-ledger.md) |
 | What we learned | ☑ | [docs/blog.md](https://github.com/isom472-fall2026/team1/blob/main/docs/blog.md) |
-| Phase 6 delivery note | ☐ | This document |
+| Phase 6 delivery note | ☑ | This document |
 
 ## The tag cut for this phase
 
