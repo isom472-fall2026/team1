@@ -1,3 +1,7 @@
 # What we learned
 
 The `window` object in JavaScript represents the browser window and provides access to browser features. In our project, we use it to share the Supabase project URL and public anon key between the configuration file and the JavaScript files. It can also be used to access information and features such as the current page URL, local storage, and browser navigation.
+
+Context management in AI-assisted development helps reduce token consumption and improve the accuracy of AI-generated code. In our project, we learned that providing AI with only the relevant files instead of the entire project reduces unnecessary token usage. We also learned that writing clear prompts, specifying the required changes, and avoiding repeated instructions can reduce the number of follow-up prompts. This helps us save tokens, stay within our usage limits, and complete development tasks more efficiently.
+
+The Blame feature in GitHub allows us to view the history of individual lines of code, including who modified them, when they were changed, and the associated commit. In our project, we learned that instead of asking AI to analyze an entire file to identify the source of a bug, we can use GitHub Blame to investigate previous changes and identify where the problem may have started. This helps us debug more efficiently, understand our teammates' contributions, and reduce unnecessary AI token consumption.
