@@ -13,7 +13,7 @@ It also gives event organizers a simple digital checklist to check students in a
 - **Proposal page:** [Published proposal](https://isom472-fall2026.github.io/team1/docs/)
 - **Running system:** [AUK Events](https://isom472-fall2026.github.io/team1/prototype/home.html)
 - **Board:** [Team 1 — Seas](https://github.com/orgs/isom472-fall2026/projects/2)
-
+- **Pitch Slides:** [View Presentation](https://isom472-fall2026.github.io/team1/docs/pitch/slides.html)
 ## Where do I go?
 
 | I need to… | Go to |
@@ -77,6 +77,8 @@ cuts the tag.
 | `docs/backlog.md` | A copy of the open stories, saved at the end of each sprint. |
 | `docs/prompts.md` | Prompts you can copy into your AI assistant. |
 | `docs/finops-ledger.md` | One section per sprint: the model you chose and what it cost. |
+| `docs/pitch/` | prepare for demo day - summary, ask slide, numbers, roles |
+| `docs/pitch/slides.html` | slides for demo day |
 | `docs/delivery-notes/` | One note per phase, `phase-1.md` … `phase-6.md`. |
 | `prototype/` | The Design Lead's HTML prototype and the screen list. |
 

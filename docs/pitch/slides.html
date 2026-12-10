@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KU Events | Investor Pitch</title>
+
+    <style>
+        :root {
+            --navy: #102a43;
+            --gold: #c5a059;
+            --white: #ffffff;
+            --gray: #64748b;
+            --light: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1929;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: var(--navy);
+        }
+
+        .presentation {
+            width: min(96vw, 155vh);
+            aspect-ratio: 16 / 9;
+            container-type: inline-size;
+            background: white;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .slide {
+            display: none;
+            height: 100%;
+            padding: 4cqw;
+            flex-direction: column;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1.5cqw;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1.2cqw;
+            font-size: 1.3cqw;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo {
+            background: var(--navy);
+            color: white;
+            padding: 1cqw;
+            border-radius: 5px;
+            font-size: 2cqw;
+        }
+
+        .tag {
+            font-size: 1.2cqw;
+            letter-spacing: 2px;
+            color: var(--gray);
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .eyebrow {
+            font-size: 1.4cqw;
+            letter-spacing: 3px;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 1.5cqw;
+        }
+
+        h1 {
+            font-size: 11cqw;
+            letter-spacing: -0.5cqw;
+            line-height: 1;
+        }
+
+        .gold {
+            color: var(--gold);
+        }
+
+        .description {
+            font-size: 2.5cqw;
+            line-height: 1.5;
+            color: var(--gray);
+            margin-top: 2cqw;
+            max-width: 80%;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.3cqw;
+            margin-top: 3cqw;
+        }
+
+        .feature {
+            padding: 1.2cqw 1.8cqw;
+            background: var(--light);
+            border-left: 3px solid var(--gold);
+            border-radius: 4px;
+            font-size: 1.4cqw;
+            font-weight: bold;
+        }
+
+        .client {
+            margin-top: 3cqw;
+            font-size: 1.5cqw;
+        }
+
+        /* ASK SLIDE */
+
+        h2 {
+            font-size: 4.5cqw;
+            letter-spacing: -0.12cqw;
+            margin-top: 2.5cqw;
+        }
+
+        .subtitle {
+            font-size: 1.8cqw;
+            color: var(--gray);
+            margin-top: 0.8cqw;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8cqw;
+            margin: 3cqw 0;
+            flex: 1;
+        }
+
+        .card {
+            background: var(--light);
+            border-top: 4px solid var(--gold);
+            border-radius: 8px;
+            padding: 2.2cqw;
+        }
+
+        .card.dark {
+            background: var(--navy);
+            color: white;
+        }
+
+        .card-title {
+            font-size: 1.4cqw;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 2.5cqw;
+        }
+
+        .dark .card-title {
+            color: var(--gold);
+        }
+
+        .number {
+            font-size: 4cqw;
+            font-weight: bold;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .label {
+            font-size: 1.5cqw;
+            color: var(--gray);
+            line-height: 1.5;
+            margin-top: 0.6cqw;
+        }
+
+        .dark .label {
+            color: #cbd5e1;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ffffff30;
+            margin: 2cqw 0;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            font-size: 1.65cqw;
+            line-height: 1.5;
+            padding: 1cqw 0;
+        }
+
+        li::before {
+            content: "✓";
+            color: #987438;
+            font-weight: bold;
+            margin-right: 0.8cqw;
+        }
+
+        .closing {
+            font-size: 2cqw;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 2cqw;
+        }
+
+        /* FOOTER */
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2cqw;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.2cqw;
+            font-size: 1cqw;
+            color: var(--gray);
+            line-height: 1.5;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: var(--navy);
+        }
+
+        .page {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* NAVIGATION */
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 18px;
+            color: white;
+        }
+
+        button {
+            border: 1px solid #ffffff30;
+            background: var(--navy);
+            color: white;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #244968;
+        }
+
+        button:disabled {
+            opacity: 0.3;
+            cursor: default;
+        }
+
+        body:fullscreen .presentation {
+            width: min(100vw, 177.77vh);
+            border-radius: 0;
+        }
+
+        body:fullscreen .controls {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="presentation">
+
+        <!-- SLIDE 1: INTRODUCTION -->
+
+        <section class="slide active">
+
+            <header>
+                <div class="brand">
+                    <div class="logo">KU</div>
+                    KUWAIT UNIVERSITY
+                </div>
+
+                <div class="tag">DEMO DAY 2026</div>
+            </header>
+
+            <div class="intro">
+
+                <div class="eyebrow">
+                    UNIVERSITY EVENT MANAGEMENT
+                </div>
+
+                <h1>KU <span class="gold">Events</span></h1>
+
+                <p class="description">
+                    Connecting students, coordinators and
+                    organizers through one platform.
+                </p>
+
+                <div class="features">
+                    <div class="feature">Event Discovery</div>
+                    <div class="feature">Online Booking</div>
+                    <div class="feature">Waitlist Management</div>
+                    <div class="feature">Attendance Tracking</div>
+                </div>
+
+                <div class="client">
+                    <strong>Client:</strong> Kuwait University
+                    &nbsp; | &nbsp;
+                    <strong>Stage:</strong> Working MVP
+                </div>
+
+            </div>
+
+            <footer>
+                <span>KU Events — Phase 6 Investor Pitch</span>
+                <span class="page">01 / 02</span>
+            </footer>
+
+        </section>
+
+
+        <!-- SLIDE 2: THE ASK -->
+
+        <section class="slide">
+
+            <header>
+                <div class="brand">
+                    <div class="logo">KU</div>
+                    KUWAIT UNIVERSITY
+                </div>
+
+                <div class="tag">THE ASK</div>
+            </header>
+
+            <h2>A 4–6 Month Pilot</h2>
+
+            <p class="subtitle">
+                From working MVP to real university use.
+            </p>
+
+            <div class="cards">
+
+                <!-- WHAT IT COSTS -->
+
+                <div class="card dark">
+
+                    <div class="card-title">
+                        What It Costs
+                    </div>
+
+                    <div class="number gold">
+                        $100–150
+                    </div>
+
+                    <div class="label">
+                        Platform fees
+                    </div>
+
+                    <hr>
+
+                    <div class="number">
+                        60–100
+                    </div>
+
+                    <div class="label">
+                        Person-hours of team work
+                    </div>
+
+                </div>
+
+
+                <!-- WHAT IT BUYS -->
+
+                <div class="card">
+
+                    <div class="card-title">
+                        What It Buys
+                    </div>
+
+                    <ul>
+                        <li>Real event testing</li>
+                        <li>Student and staff feedback</li>
+                        <li>System improvements</li>
+                        <li>Performance evaluation</li>
+                    </ul>
+
+                </div>
+
+
+                <!-- WHAT IT RETURNS -->
+
+                <div class="card">
+
+                    <div class="card-title">
+                        What It Returns
+                    </div>
+
+                    <div class="number">
+                        180–240
+                    </div>
+
+                    <div class="label">
+                        Potential hours saved per year
+                    </div>
+
+                    <br>
+
+                    <ul>
+                        <li>Less manual work</li>
+                        <li>Better event management</li>
+                        <li>Readiness for wider adoption</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="closing">
+                Less Work. Better Events. One Platform.
+            </div>
+
+            <footer>
+                <span>
+                    Sources:
+                    <a href="https://supabase.com/pricing" target="_blank" rel="noopener noreferrer">
+                        Supabase pricing ($25/month)
+                    </a>,
+                    client discovery and team estimates.
+                    Projected time savings require pilot validation.
+                    Budget excludes paid labor and additional fees.
+                </span>
+
+                <span class="page">02 / 02</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <!-- PRESENTATION CONTROLS -->
+
+    <div class="controls">
+
+        <button id="prev" onclick="showSlide(0)">
+            ← Previous
+        </button>
+
+        <span id="counter">1 / 2</span>
+
+        <button id="next" onclick="showSlide(1)">
+            Next →
+        </button>
+
+        <button onclick="fullscreen()">
+            Full Screen
+        </button>
+
+    </div>
+
+
+    <script>
+        const slides = document.querySelectorAll(".slide");
+        let current = 0;
+
+        function showSlide(index) {
+            if (index < 0 || index >= slides.length) return;
+
+            current = index;
+
+            slides.forEach((slide, i) => {
+                slide.classList.toggle("active", i === current);
+            });
+
+            document.getElementById("counter").textContent =
+                `${current + 1} / ${slides.length}`;
+
+            document.getElementById("prev").disabled =
+                current === 0;
+
+            document.getElementById("next").disabled =
+                current === slides.length - 1;
+        }
+
+        async function fullscreen() {
+            try {
+                if (!document.fullscreenElement) {
+                    await document.body.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (error) {
+                console.warn("Full screen is unavailable.", error);
+            }
+        }
+
+        document.addEventListener("keydown", (event) => {
+
+            if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+            if (event.key === "ArrowRight" ||
+                event.key === "PageDown") {
+                event.preventDefault();
+                showSlide(current + 1);
+            }
+
+            if (event.key === "ArrowLeft" ||
+                event.key === "PageUp") {
+                event.preventDefault();
+                showSlide(current - 1);
+            }
+
+            if (event.key.toLowerCase() === "f") {
+                fullscreen();
+            }
+        });
+
+        showSlide(0);
+    </script>
+
+</body>
+
+</html>
